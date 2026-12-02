@@ -100,6 +100,7 @@ devices/DeviceSonixVideo
 devices/DeviceTelemed
 devices/DeviceCapistrano
 devices/DeviceUsSimulatorVideo
+devices/DeviceUs
 ```
 
 ```{toctree}
@@ -111,7 +112,6 @@ devices/DeviceEpiphan
 devices/DeviceICCapturing
 devices/DeviceMicrosoftMediaFoundation
 devices/DeviceOpenCVVideo
-devices/DeviceVideoForWindows
 devices/DeviceSpinnakerVideo
 devices/DeviceBlackMagicDeckLink
 devices/DeviceDAQVideoSource

@@ -4,13 +4,13 @@ PlusLib supports **58+ devices** across multiple categories for data acquisition
 
 ## Quick Jump
 
-- [Tracking Devices](#tracking-devices) (13 devices)
+- [Tracking Devices](#tracking-devices) (14 devices)
 - [Ultrasound Devices](#ultrasound-devices) (10 devices)
-- [Video Capture Devices](#video-capture) (8 devices)
+- [Video Capture Devices](#video-capture) (7 devices)
 - [Camera Devices](#cameras) (8 devices)
-- [Sensor Devices](#sensors) (7 devices)
+- [Sensor Devices](#sensors) (8 devices)
 - [Other Devices](#other-devices) (5 devices)
-- [Virtual Devices](#virtual-devices) (7 devices)
+- [Virtual Devices](#virtual-devices) (6 devices)
 
 ---
 
@@ -23,10 +23,9 @@ Optical and electromagnetic tracking systems for tool and patient tracking.
 | Device | Description | Page |
 |--------|-------------|------|
 | **NDI Polaris** | Optical tracker with passive or active markers | [DeviceNDI](DeviceNDI.md) |
-| **NDI Aurora** | Electromagnetic tracker with 5DOF/6DOF sensors | [DeviceNDI](DeviceNDI.md) |
 | **NDI Vega** | High-performance optical tracker | [DeviceNDI](DeviceNDI.md) |
-| **NDI Certus** | Next-generation optical tracking | [DeviceNDI](DeviceNDI.md) |
-| **Claron MicronTracker** | Marker-based optical tracker | [DeviceMicronTracker](DeviceMicronTracker.md) |
+| **NDI Certus** | Optotrak Certus optical tracker | [DeviceNDICertus](DeviceNDICertus.md) |
+| **Claron MicronTracker** | Marker-based optical tracker | [DeviceMicron](DeviceMicron.md) |
 | **Atracsys** | High-speed optical tracking | [DeviceAtracsys](DeviceAtracsys.md) |
 | **OptiTrack** | Motion capture tracking system | [DeviceOptiTrack](DeviceOptiTrack.md) |
 | **Optical Marker Tracker** | Generic optical marker tracking | [DeviceOpticalMarkerTracker](DeviceOpticalMarkerTracker.md) |
@@ -36,7 +35,7 @@ Optical and electromagnetic tracking systems for tool and patient tracking.
 | Device | Description | Page |
 |--------|-------------|------|
 | **Ascension 3DG** | 3D Guidance electromagnetic tracker | [DeviceAscension3DG](DeviceAscension3DG.md) |
-| **NDI Aurora** | EM tracker (also listed above) | [DeviceNDI](DeviceNDI.md) |
+| **NDI Aurora** | Electromagnetic tracker with 5DOF/6DOF sensors | [DeviceNDI](DeviceNDI.md) |
 
 ### Other Tracking
 
@@ -46,7 +45,7 @@ Optical and electromagnetic tracking systems for tool and patient tracking.
 | **Fake Tracker** | Simulated tracking for testing | [DeviceFakeTracker](DeviceFakeTracker.md) |
 | **Generic Sensor** | Custom sensor integration | [DeviceGenericSensor](DeviceGenericSensor.md) |
 | **StealthLink** | Medtronic StealthStation integration | [DeviceStealthLink](DeviceStealthLink.md) |
-| **WitMotion** | IMU-based orientation tracking | [DeviceWitMotion](DeviceWitMotion.md) |
+| **WitMotion** | IMU-based orientation tracking | [DeviceWitMotionTracker](DeviceWitMotionTracker.md) |
 
 ---
 
@@ -59,13 +58,13 @@ Real-time ultrasound image acquisition from various manufacturers.
 | **BK ProFocus** | BK Medical ultrasound systems | [DeviceBkProFocus](DeviceBkProFocus.md) |
 | **Clarius (CAST)** | Clarius wireless ultrasound (CAST API) | [DeviceClarius](DeviceClarius.md) |
 | **Clarius (OEM)** | Clarius wireless ultrasound (OEM API) | [DeviceClariusOEM](DeviceClariusOEM.md) |
-| **Interson (Old SDK)** | Interson USB ultrasound (legacy) | [DeviceIntersonSDKCxx](DeviceIntersonSDKCxx.md) |
-| **Interson (New SDK)** | Interson USB ultrasound (current) | [DeviceIntersonArray](DeviceIntersonArray.md) |
+| **Interson (Old SDK)** | Interson USB ultrasound (legacy) | [DeviceInterson](DeviceInterson.md) |
+| **Interson (New SDK)** | Interson USB ultrasound (current) | [DeviceIntersonSDKCxx](DeviceIntersonSDKCxx.md) |
 | **Philips** | Philips ultrasound systems | [DevicePhilips](DevicePhilips.md) |
 | **Sonix/Ultrasonix** | Analogic/BK Sonix ultrasound | [DeviceSonixVideo](DeviceSonixVideo.md) |
 | **Telemed** | Telemed ultrasound systems | [DeviceTelemed](DeviceTelemed.md) |
-| **Capistrano Labs** | USB ultrasound devices | [DeviceCapistranoLabs](DeviceCapistranoLabs.md) |
-| **US Simulator** | Simulated ultrasound for testing | [DeviceUsSimulator](DeviceUsSimulator.md) |
+| **Capistrano Labs** | USB ultrasound devices | [DeviceCapistrano](DeviceCapistrano.md) |
+| **US Simulator** | Simulated ultrasound for testing | [DeviceUsSimulatorVideo](DeviceUsSimulatorVideo.md) |
 
 ---
 
@@ -77,9 +76,8 @@ Video capture from frame grabbers and video sources.
 |--------|-------------|------|
 | **Epiphan** | Epiphan frame grabbers (DVI2PCIe, etc.) | [DeviceEpiphan](DeviceEpiphan.md) |
 | **IC Capturing** | Imaging Source cameras via IC Imaging Control | [DeviceICCapturing](DeviceICCapturing.md) |
-| **Microsoft Media Foundation** | Windows Media Foundation API | [DeviceMmfVideo](DeviceMmfVideo.md) |
+| **Microsoft Media Foundation** | Windows Media Foundation API | [DeviceMicrosoftMediaFoundation](DeviceMicrosoftMediaFoundation.md) |
 | **OpenCV Video** | Video via OpenCV (files, cameras) | [DeviceOpenCVVideo](DeviceOpenCVVideo.md) |
-| **Video for Windows** | Legacy VFW capture | [DeviceVFWVideo](DeviceVFWVideo.md) |
 | **Spinnaker Video** | FLIR Spinnaker SDK cameras | [DeviceSpinnakerVideo](DeviceSpinnakerVideo.md) |
 | **BlackMagic DeckLink** | BlackMagic Design capture cards | [DeviceBlackMagicDeckLink](DeviceBlackMagicDeckLink.md) |
 | **DAQ VideoSource** | Data acquisition board video | [DeviceDAQVideoSource](DeviceDAQVideoSource.md) |
@@ -95,7 +93,7 @@ Video capture from frame grabbers and video sources.
 | **Azure Kinect** | Microsoft Azure Kinect depth camera | [DeviceAzureKinect](DeviceAzureKinect.md) |
 | **Intel RealSense** | Intel RealSense depth cameras | [DeviceIntelRealSense](DeviceIntelRealSense.md) |
 | **Ovrvision Pro** | Stereo camera for VR | [DeviceOvrvisionPro](DeviceOvrvisionPro.md) |
-| **Revopoint 3D Camera** | Structured light 3D scanner | [DeviceRevopoint3DCamera](DeviceRevopoint3DCamera.md) |
+| **Revopoint 3D Camera** | Structured light 3D scanner | [DeviceRevopointSurface](DeviceRevopointSurface.md) |
 | **Infrared Seek** | FLIR/Seek thermal camera | [DeviceInfraredSeekCam](DeviceInfraredSeekCam.md) |
 | **Infrared TEEV2** | Thermal Expert EV2 camera | [DeviceInfraredTEEV2Cam](DeviceInfraredTEEV2Cam.md) |
 | **Infrared TEQ1** | Thermal Expert Q1 camera | [DeviceInfraredTEQ1Cam](DeviceInfraredTEQ1Cam.md) |
@@ -114,8 +112,8 @@ Specialized sensors and input devices.
 | **Microchip MM7150** | MM7150 IMU sensor | [DeviceMicrochip](DeviceMicrochip.md) |
 | **LeapMotion** | Hand tracking sensor | [DeviceLeapMotion](DeviceLeapMotion.md) |
 | **3dConnexion Mouse** | 3D navigation mouse | [Device3dConnexion](Device3dConnexion.md) |
-| **Optimet ConoProbe** | Optical distance sensor | [DeviceOptimetConoProbeDist](DeviceOptimetConoProbeDist.md) |
-| **ThorLabs Spectrometer** | Compact spectrometer | [DeviceThorLabsVideoSource](DeviceThorLabsVideoSource.md) |
+| **Optimet ConoProbe** | Optical distance sensor | [DeviceOptimetConoProbe](DeviceOptimetConoProbe.md) |
+| **ThorLabs Spectrometer** | Compact spectrometer | [DeviceThorLabs](DeviceThorLabs.md) |
 | **Agilent Oscilloscope** | Oscilloscope data acquisition | [DeviceAgilent](DeviceAgilent.md) |
 
 ---
@@ -126,7 +124,7 @@ Miscellaneous hardware interfaces.
 
 | Device | Description | Page |
 |--------|-------------|------|
-| **Brachy Stepper** | Stepper motor control for brachytherapy | [DeviceBrachyStepper](DeviceBrachyStepper.md) |
+| **Brachy Stepper** | Stepper motor control for brachytherapy | [DeviceBrachy](DeviceBrachy.md) |
 | **Generic Serial** | Generic serial port communication | [DeviceGenericSerial](DeviceGenericSerial.md) |
 | **OpenHaptics** | Haptic device integration | [DeviceOpenHaptics](DeviceOpenHaptics.md) |
 | **OpenIGTLink Video** | Network video via OpenIGTLink | [DeviceOpenIGTLinkVideo](DeviceOpenIGTLinkVideo.md) |
@@ -140,12 +138,11 @@ Software-based virtual devices for processing and testing.
 
 | Device | Description | Page |
 |--------|-------------|------|
-| **Virtual Capture** | Virtual video capture device | [DeviceVirtualCapture](DeviceVirtualCapture.md) |
-| **Virtual Mixer** | Mix multiple video streams | [DeviceVirtualMixer](DeviceVirtualMixer.md) |
+| **Virtual Capture** | Record data to file | [DeviceVirtualCapture](DeviceVirtualCapture.md) |
+| **Virtual Mixer** | Merge video and tracking data from multiple devices | [DeviceVirtualMixer](DeviceVirtualMixer.md) |
 | **Virtual Switcher** | Switch between video sources | [DeviceVirtualSwitcher](DeviceVirtualSwitcher.md) |
 | **Virtual Text Recognizer** | OCR for video streams | [DeviceVirtualTextRecognizer](DeviceVirtualTextRecognizer.md) |
 | **Virtual Volume Reconstructor** | Real-time volume reconstruction | [DeviceVirtualVolumeReconstructor](DeviceVirtualVolumeReconstructor.md) |
-| **Virtual Discrepancy** | Track calibration discrepancies | [DeviceVirtualDiscCapture](DeviceVirtualDiscCapture.md) |
 | **Enhance US Sequence** | Enhance ultrasound image sequences | [DeviceEnhanceUsTrpSequence](DeviceEnhanceUsTrpSequence.md) |
 
 ---
@@ -156,7 +153,7 @@ All devices are configured via XML configuration files. See:
 
 - [Configuration File Format](../file-formats/FileApplicationConfiguration.md) - Complete configuration reference
 - [Common Coordinate Systems](../CommonCoordinateSystems.md) - Coordinate system conventions
-- [Example Configurations](../file-formats/FileApplicationConfiguration.md#device-examples) - Sample device setups
+- [Example Configurations](https://github.com/PlusToolkit/PlusLibData/tree/master/ConfigFiles) - Sample device setups
 
 ## Device Development
 
