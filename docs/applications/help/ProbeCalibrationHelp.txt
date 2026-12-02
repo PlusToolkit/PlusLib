@@ -1,0 +1,25 @@
+  --baseline-file=opt  Name of file storing baseline calibration
+                                     results. Optional.
+
+  --calibration-seq-file=opt  Sequence metafile name of input
+                                     calibration dataset.
+
+  --config-file=opt  Configuration file name)
+
+  --help  Print this help.
+
+  --output-config-file=opt  Result configuration file name. Optional.
+
+  --rotation-error-threshold=opt  Rotation error threshold in degrees. Used
+                                     for baseline comparison.
+
+  --translation-error-threshold=opt  Translation error threshold in mm. Used
+                                     for baseline comparison.
+
+  --validation-seq-file=opt  Sequence metafile name of input validation
+                                     dataset. Optional, if not specified then
+                                     the calibration error will be computed
+                                     from the calibration dataset.
+
+  --verbose=opt  Verbose level (1=error only, 2=warning,
+                                     3=info, 4=debug, 5=trace)

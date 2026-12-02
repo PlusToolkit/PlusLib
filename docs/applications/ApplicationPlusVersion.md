@@ -44,4 +44,6 @@ Supported devices:
 
 ## Command-line parameters reference
 
-\verbinclude "PlusVersionHelp.txt"
+```{literalinclude} help/PlusVersionHelp.txt
+:language: none
+```

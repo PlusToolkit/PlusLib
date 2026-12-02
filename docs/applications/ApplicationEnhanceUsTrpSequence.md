@@ -9,4 +9,6 @@ Filter parameters are read from the ImageProcessingOperations element of the con
 
 ## Command-line parameters reference
 
-\verbinclude "EnhanceUsTrpSequenceHelp.txt"
+```{literalinclude} help/EnhanceUsTrpSequenceHelp.txt
+:language: none
+```

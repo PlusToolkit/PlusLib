@@ -1,0 +1,11 @@
+  --config-file=opt  The ultrasound sequence config file.
+
+  --help  Print this help.
+
+  --output-seq-file=opt  The output ultrasound sequence with scanlines overlaid
+                         on the images.
+
+  --source-seq-file=opt  The ultrasound sequence to draw the scanlines on.
+
+  --verbose=opt  Verbose level (1=error only, 2=warning, 3=info,
+                         4=debug, 5=trace)

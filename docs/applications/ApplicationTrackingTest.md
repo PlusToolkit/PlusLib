@@ -12,4 +12,6 @@ TrackingTest --config-file=..\..\PlusLib\data\ConfigFiles\Test_PlusConfiguration
 
 ## Command-line parameters reference
 
-\verbinclude "TrackingTestHelp.txt"
+```{literalinclude} help/TrackingTestHelp.txt
+:language: none
+```

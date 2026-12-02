@@ -1,7 +1,5 @@
 # Sequence metafile editor (EditSequenceFile)
 
-\tableofcontents
-
 This is a command-line tool for editing sequence metafiles. Operations include deleting frames from a file (TRIM command), append sequence metafiles (APPEND command), adding/deleting/changing data fields (..._FIELD_... commands), compress/uncompress the image data (--use-compression switch).
 
 ## Examples
@@ -58,4 +56,6 @@ Create one sequence file that contains video of the first sequence and transform
     
 ## Command-line parameters reference
 
-\verbinclude "EditSequenceFileHelp.txt"
+```{literalinclude} help/EditSequenceFileHelp.txt
+:language: none
+```

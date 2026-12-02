@@ -1,0 +1,16 @@
+  --config-file=opt  Config file containing processing parameters
+
+  --help  Print this help.
+
+  --operation=opt  Processing operation to be applied on the input file
+                         (BRIGHTNESS_CONVERT, BRIGHTNESS_SCAN_CONVERT, default:
+                         BRIGHTNESS_SCAN_CONVERT
+
+  --output-img-file=opt  File name of the generated output brightness image
+
+  --rf-file=opt  File name of input RF image data
+
+  --use-compression=opt  Use compression when outputting data
+
+  --verbose=opt  Verbose level (1=error only, 2=warning, 3=info,
+                         4=debug, 5=trace)

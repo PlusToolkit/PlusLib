@@ -11,4 +11,6 @@ You can browse between the slices by pressing the '+' and '-' keys and rotate th
 
 ## Command-line parameters reference
 
-\verbinclude "ViewSequenceFileHelp.txt"
+```{literalinclude} help/ViewSequenceFileHelp.txt
+:language: none
+```

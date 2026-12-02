@@ -20,4 +20,6 @@ This is the corresponding output image after scan line extraction
 
 ## Command-line parameters reference
 
-\verbinclude "ExtractScanLinesHelp.txt"
+```{literalinclude} help/ExtractScanLinesHelp.txt
+:language: none
+```

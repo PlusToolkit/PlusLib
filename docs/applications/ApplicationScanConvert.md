@@ -21,4 +21,6 @@ This is the corresponding output image after scan conversion:
 
 ## Command-line parameters reference
 
-\verbinclude "ScanConvertHelp.txt"
+```{literalinclude} help/ScanConvertHelp.txt
+:language: none
+```

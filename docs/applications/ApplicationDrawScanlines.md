@@ -11,4 +11,6 @@ Scan line parameters are read from ScanConversion element of the device set conf
 
 ## Command-line parameters reference
 
-\verbinclude "DrawScanLinesHelp.txt"
+```{literalinclude} help/DrawScanLinesHelp.txt
+:language: none
+```

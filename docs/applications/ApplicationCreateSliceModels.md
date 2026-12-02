@@ -14,4 +14,6 @@ CreateSliceModels.exe --source-seq-file=NwirePhantomFreehand.mha --output-model-
 
 ## Command-line parameters reference
 
-\verbinclude "CreateSliceModelsHelp.txt"
+```{literalinclude} help/CreateSliceModelsHelp.txt
+:language: none
+```

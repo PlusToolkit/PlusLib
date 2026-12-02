@@ -2,7 +2,7 @@
 
 This is a command-line tool for ultrasound volume reconstruction.
 
-See description of volume reconstruction parameters on the `AlgorithmVolumeReconstruction` page.
+See description of volume reconstruction parameters on the [Volume reconstruction algorithm](../algorithms/AlgorithmVolumeReconstruction.md) page.
 
 ## Examples
  
@@ -17,4 +17,6 @@ See more examples on the [dashboard](http://perkdata.cs.queensu.ca/CDash/index.p
 
 ## Command-line parameters reference
 
-\verbinclude "VolumeReconstructorHelp.txt"
+```{literalinclude} help/VolumeReconstructorHelp.txt
+:language: none
+```

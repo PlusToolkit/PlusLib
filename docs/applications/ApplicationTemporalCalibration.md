@@ -19,4 +19,6 @@ In the above call, a 0.001 second (default) sampling resolution is used; the fin
 
 ## Command-line parameters reference
 
-\verbinclude "TemporalCalibrationHelp.txt"
+```{literalinclude} help/TemporalCalibrationHelp.txt
+:language: none
+```

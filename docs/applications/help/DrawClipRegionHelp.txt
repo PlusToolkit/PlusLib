@@ -1,0 +1,11 @@
+  --config-file=opt  The ultrasound sequence config file.
+
+  --help  Print this help.
+
+  --output-seq-file=opt  Output ultrasound sequence, with clipping rectangle
+                         and fan overlaid.
+
+  --source-seq-file=opt  Input ultrasound image sequence.
+
+  --verbose=opt  Verbose level (1=error only, 2=warning, 3=info,
+                         4=debug, 5=trace)

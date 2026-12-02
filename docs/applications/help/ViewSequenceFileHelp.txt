@@ -1,0 +1,17 @@
+  --config-file=opt  Config file containing coordinate system
+                                      definitions
+
+  --help  Print this help.
+
+  --image-to-reference-transform=opt  Transform name used for displaying the
+                                      slices
+
+  --rendering-off  Run in test mode, without rendering.
+
+  --source-seq-file=opt  Tracked ultrasound recorded by Plus
+                                      (e.g., by the TrackedUltrasoundCapturing
+                                      application) in a sequence file
+                                      (.mha/.nrrd)
+
+  --verbose=opt  Verbose level (1=error only, 2=warning,
+                                      3=info, 4=debug, 5=trace)

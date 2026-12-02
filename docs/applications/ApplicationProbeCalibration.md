@@ -10,4 +10,6 @@ ProbeCalibration --config-file=PlusDeviceSet_fCal_Sim_SpatialCalibration_2.0.xml
 
 ## Command-line parameters reference
 
-\verbinclude "ProbeCalibrationHelp.txt"
+```{literalinclude} help/ProbeCalibrationHelp.txt
+:language: none
+```

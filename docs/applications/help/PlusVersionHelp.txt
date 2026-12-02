@@ -1,0 +1,4 @@
+  --help  Print this help.
+
+  --short  Print short version information, without list of supported devices
+           (by default print detailed information)
