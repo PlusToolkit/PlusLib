@@ -8,7 +8,7 @@ The mixer device is typically used for assigning position data to each image fra
 
 ## Device configuration settings
 
-- **Type**: `VirtualMixer`
+- **Type**: `VirtualMixer` (Required)
 - **AcquisitionRate**: (Optional, default: `50`)
 - **LocalTimeOffsetSec**: (Optional, default: `0`)
 - **ToolReferenceFrame**: (Optional, default: `Tracker`)

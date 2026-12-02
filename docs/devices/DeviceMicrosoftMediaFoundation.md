@@ -13,25 +13,25 @@ Any compatible frame grabbers, surgical microscopes (for example Zeiss Pentero),
 Media foundation require Microsoft Windows 7 or later.
 
 If your framegrabber uses a "crossbar" for switching between multiple inputs (e.g., composite, s-video) then you may need to connect to your device through a virtual camera software (such as <http://splitcamera.com/> or <https://manycam.com/>). It is recommended to upgrade to a more recent UVC 1.1 compatible device (<http://en.wikipedia.org/wiki/USB_video_device_class>) or use
-`DeviceICCapturing` or `DeviceEpiphan` imaging devices that Plus has built-in native support for.
+[Imaging controls analog USB frame grabber](DeviceICCapturing.md) or [Epiphan frame grabber](DeviceEpiphan.md) imaging devices that Plus has built-in native support for.
 
 ## Device configuration settings
 
-  - **Type**: `MmfVideo`
+  - **Type**: `MmfVideo` (Required)
   - **AcquisitionRate**: (Optional, default: `30`)
   - **LocalTimeOffsetSec**: (Optional, default: `0`)
-  - **FrameSize**: Size of the video frame.
-  - **VideoFormat**: It specifies the video subtype format. All the available formats are described [here.]
-  - **CaptureDeviceId**: Identifier of the capture device. The first device id is 0.
-  - **CaptureStreamIndex**: Index of the output stream of the device. The first stream index is 0.
+  - **FrameSize**: Size of the video frame. (Optional, default: `640 480`)
+  - **VideoFormat**: It specifies the video subtype format. All the available formats are described [here.](http://msdn.microsoft.com/en-us/library/windows/desktop/aa370819(v=vs.85).aspx) (Optional, default: `YUY2`)
+  - **CaptureDeviceId**: Identifier of the capture device. The first device id is 0. (Optional, default: `0`)
+  - **CaptureStreamIndex**: Index of the output stream of the device. The first stream index is 0. (Optional, default: `0`)
   - **DataSources**: Exactly one `DataSource` child element is required. (Required)
      - **DataSource**: (Required)
-      - **PortUsImageOrientation**: (Required)
-      - **ImageType**: Color image acquisition is supported by setting the imaging device's common attribute `RGB_COLOR`. (Optional, default: `BRIGHTNESS`)
-      - **BufferSize**: (Optional, default: `150`)
-      - **AveragedItemsForFiltering**: (Optional, default: `20`)
-      - **ClipRectangleOrigin**: (Optional, default: `0 0 0`)
-      - **ClipRectangleSize**: (Optional, default: `0 0 0`)
+       - **PortUsImageOrientation**: (Required)
+       - **ImageType**: Color image acquisition is supported by setting the imaging device's common attribute `ImageType="RGB_COLOR"`. (Optional, default: `BRIGHTNESS`)
+       - **BufferSize**: (Optional, default: `150`)
+       - **AveragedItemsForFiltering**: (Optional, default: `20`)
+       - **ClipRectangleOrigin**: (Optional, default: `0 0 0`)
+       - **ClipRectangleSize**: (Optional, default: `0 0 0`)
 
 ## Example configuration file PlusDeviceSet_Server_MmfColorVideoCapture.xml
 

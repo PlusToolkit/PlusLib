@@ -1,15 +1,15 @@
 # Infrared Thermal Expert Q1 camera
 
-## This device allow you to use a Infrared TEQ1 Pro Camera to capture and send infrared thermal images.
+This device allow you to use a Infrared TEQ1 Pro Camera to capture and send infrared thermal images.
 
 This device only works in Windows. We hope in the next months to integrate in Linux.
 
-## You can found the license in:
+You can found the license in:
  "PlusLib/src/Utilities/InfraredTEQ1Camera/README.md"
 
 ## Device configuration settings
 
-- **Type**: `InfraredTEQ1Cam`
+- **Type**: `InfraredTEQ1Cam` (Required)
 - **DataSources**: Exactly one `DataSource` child element is required. (Required)
     - **DataSource**: (Required)
         - **PortUsImageOrientation**: (Required)

@@ -5,32 +5,33 @@
 - Any compatible tracker device through [OpenIGTLink interface](http://openigtlink.org/).
 - Any tracker device that are supported by the  [IGSTK toolkit](http://public.kitware.com/IGSTKWIKI/index.php/Main_Page), using IGSTK's OpenIGTLinkTrackingBroadcaster application.
 - Receiving values of transforms from 3D Slicer application
-  - Use these settings: **UseReceivedTimestamps** `=(`FALSE`)` and **UseLastTransformsOnReceiveTimeout** `=(`TRUE`)` (as Slicer only sends transforms when they change)
+  - Use these settings: **UseReceivedTimestamps** `="FALSE"` and **UseLastTransformsOnReceiveTimeout** `="TRUE"` (as Slicer only sends transforms when they change)
 - BrainLab surgical navigation system
   - BrainLab OpenIGTLink interface may be purchased as a license option with VectorVision Cranial 2.1.
   - Contact BrainLab for information about licensing and for supported OpenIGTLink options.
   - For tracking data, the BrainLab OpenIGTLink interface uses the [TDATA](http://www.na-mic.org/Wiki/index.php/OpenIGTLink/ProtocolV2/Type/TrackingData) message type, which is supported by PLUS 2.0 as of r2337
-  - In the configuration section for OpenIGTLinkTracker Device, set **MessageType** `=(`TDATA`)` and **ReconnectOnReceiveTimeout** `=(`FALSE`)` (to avoid reconnects, as BrainLab asks for manual confirmation on each connect request)
+  - In the configuration section for OpenIGTLinkTracker Device, set **MessageType** `="TDATA"` and **ReconnectOnReceiveTimeout** `="FALSE"` (to avoid reconnects, as BrainLab asks for manual confirmation on each connect request)
   - See ConfigFiles/BWH directory for example configurations using BrainLab tracking.
 
 ## Device configuration settings
 
-- **Type**: `OpenIGTLinkTracker`
-- **ServerAddress**: Host name or IP address of the OpenIGTLink server that sends the data to this device.
-- **ServerPort**: Port of the OpenIGTLink server that sends the data to this device.
-- **MessageType**: The device will request this message type from the remote server. If not specified, the default message type configured on the remote server will be used. (Optional, default: `TRANSFORM`)
-- **TrackerInternalCoordinateSystemName**: Used for TDATA messages to specify what coordinate systems should be the common (`To`) coordinate system.
-- **UseLastTransformsOnReceiveTimeout**: Use the latest known value for a transform if new value for a transform is not received.
+- **Type**: `OpenIGTLinkTracker` (Required)
+- **ServerAddress**: Host name or IP address of the OpenIGTLink server that sends the data to this device. (Required)
+- **ServerPort**: Port of the OpenIGTLink server that sends the data to this device. (Required)
+- **MessageType**: The device will request this message type from the remote server ( `TRANSFORM`, `POSITION`, or `TDATA`).
+  If the MessageType is not specified then the default message type will be used (specified in the remote server) (Optional, default: `TRANSFORM`)
+- **TrackerInternalCoordinateSystemName**: Used for TDATA messages to specify what coordinate systems should be the common "To" coordinate system. (Optional, default: `Reference`)
+- **UseLastTransformsOnReceiveTimeout**: Use the latest known value for a transform if new value for a transform is not received. (Optional, default: `FALSE`)
     - `TRUE` If there is no new value received for a transform then the last known value is used. It is useful for software that only sends a transform when it is changed, such when sending transforms from 3D Slicer.
     - `FALSE` If there is no new value received for a transform then it is treated as an error.
-- **ReceiveTimeoutSec**: Time to allow for the device to receive a message, in seconds.
-- **SendTimeoutSec**: Time to allow for the device to send a message, in seconds.
-- **IgtlMessageCrcCheckEnabled**: Enable CRC check on the received OpenIGTLink messages
-- **UseReceivedTimestamps**: Use the timestamps that are stored in the OpenIGTLink messages.
+- **ReceiveTimeoutSec**: Time to allow for the device to receive a message, in seconds. (Optional, default: `0.5`)
+- **SendTimeoutSec**: Time to allow for the device to send a message, in seconds. (Optional, default: `0.5`)
+- **IgtlMessageCrcCheckEnabled**: Enable CRC check on the received OpenIGTLink messages ( `TRUE` or `FALSE`). (Optional, default: `FALSE`)
+- **UseReceivedTimestamps**: Use the timestamps that are stored in the OpenIGTLink messages. (Optional, default: `TRUE`)
     - `TRUE` Timestamp in the OpenIGTLink message header is used as acquisition time for the item. If the remote server is on a different computer then the clocks of the remote server computer and the computer that runs PlusServer must be accurately synchronized (e.g., using NTP).
     - `FALSE` Time of receiving the message is used as timestamp. Variable network delays may cause jitter in the timestamps.
 
-- **ReconnectOnReceiveTimeout**: If this option is enabled and the server becomes unresponsive then the device tries to reconnect repeatedly
+- **ReconnectOnReceiveTimeout**: If this option is enabled and the server becomes unresponsive then the device tries to reconnect repeatedly ( `TRUE` or `FALSE`). It is usually desirable, because it makes the connection more robust, however in cases where server reconnection requires user approval (e.g., in BrainLab systems) it may be more convenient to turn this feature off. (Optional, default: `TRUE`)
 - **AcquisitionRate**: The device checks for new available messages on the remote server at this rate. In case of TRANSFORM or POSITIOn messages, the acquisition rate should be equal or higher than the rate the server sends the data, otherwise the data is queued in the socket and arrives with a long delay. (Optional, default: `30`)
 - **LocalTimeOffsetSec**: (Optional, default: `0`)
 

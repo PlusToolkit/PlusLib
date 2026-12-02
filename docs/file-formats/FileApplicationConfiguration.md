@@ -14,7 +14,7 @@ The application configuration file is an XML file with the following root elemen
         - `2` (`WARNING`) Only errors and warnings are logged
         - `3` (`DEBUG`) Errors, warnings, and debugging information are logged. Useful for developers and troubleshooting.
         - `4` (`TRACE`) Errors, warnings, and detailed debugging information are logged. Large amount of data may be generated, even if the application is idle. Useful for developers and troubleshooting.
-    - **DeviceSetConfigurationDirectory**: Device set configuration files will be searched relative to this directory
-    - **ImageDirectory**: Sequence metafiles
-    - **ModelDirectory**: Model files
+    - **DeviceSetConfigurationDirectory**: Device set configuration files will be searched relative to this directory (if an absolute path is defined then this directory is ignored).
+    - **ImageDirectory**: Sequence metafiles (.mha, .mhd files) will be searched relative to this directory.
+    - **ModelDirectory**: Model files (.stl files) will be searched relative to this directory.
     - **ScriptsDirectory**: Directory of scripts that application may need.

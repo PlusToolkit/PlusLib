@@ -30,7 +30,7 @@ Install the sensor drivers if not installed by default on the target platform.
 
 ## Device configuration settings
 
-  - **Type**: `GenericSensor`
+  - **Type**: `GenericSensor` (Required)
   - **UseReportedTimestamp**: Choose whether to use timestamp reported by the sensor or timestamp computed according to the update time. (Optional, default: `FALSE`)
 
   - **DataSources**: One `DataSource` child element is required per sensor type. (Required)

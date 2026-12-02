@@ -95,13 +95,13 @@ Camera calibration determines optical properties of your camera (distortion, foc
 - Calibration files can be generated as above, under Calibration.
 - An example calibration file generated using a RealSense Gen2 camera unit is found at [/ConfigFiles/OpticalMarkerTracker/realsense_gen2_calibration.yml](https://github.com/PlusToolkit/PlusLibData/blob/master/ConfigFiles/OpticalMarkerTracker/realsense_gen2_calibration.yml)
 - The creation of a custom calibration file for your camera is **strongly** recommended.  Failure to do so can result in erroneous and/or unstable measurements.
-  - **Type**: `OpticalMarkerTracker`
-  - **CameraCalibrationFile**: Camera calibration file containing device-specific parameters measured by the camera calibration utility. Path is relative to `FileApplicationConfiguration` (`DeviceSetConfigurationDirectory`).
-  - **ToolReferenceFrame**: (Optional, default: `Tracker`)
-  - **TrackingMethod**: Tracking method.
+- **Type**: `OpticalMarkerTracker` (Required)
+- **CameraCalibrationFile**: Camera calibration file containing device-specific parameters measured by the camera calibration utility. Path is relative to [DeviceSetConfigurationDirectory](../file-formats/FileApplicationConfiguration.md). (Required)
+- **ToolReferenceFrame**: (Optional, default: `Tracker`)
+- **TrackingMethod**: Tracking method. (Optional, default: `OPTICAL`)
       - `OPTICAL` uses just RGB video.
       - `OPTICAL_AND_DEPTH` uses depth data and RGB video (work in progress).
-  - **MarkerDictionary**: The dictionary whose markers are being used.
+- **MarkerDictionary**: The dictionary whose markers are being used. (Required)
       - `ARUCO_MIP_36h12` Use of this dictionary is recommended. Some pre-generated marker images are included at [/ConfigFiles/OpticalMarkerTracker/markers](https://github.com/PlusToolkit/PlusLibData/tree/master/ConfigFiles/OpticalMarkerTracker/markers).
       - `ARUCO`
       - `ARUCO_MIP_16h3`
@@ -114,10 +114,10 @@ Camera calibration determines optical properties of your camera (distortion, foc
       - `TAG25h9`
       - `TAG36h10`
       - `TAG36h11`
-  - **DataSources**: (Required)
+- **DataSources**: (Required)
       - **DataSource**: (Required)
-          - **MarkerId**: The integer identifier of the marker representing this tool.
-          - **MarkerSizeMm**: The size of the marker in mm
+          - **MarkerId**: The integer identifier of the marker representing this tool. (Required)
+          - **MarkerSizeMm**: The size of the marker in mm (length of the black side edge). (Required)
 
 ## Example configuration file PlusDeviceSet_Server_OpticalMarkerTracker_Mmf.xml
 

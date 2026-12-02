@@ -1,13 +1,13 @@
 # Any OpenCV compatible capture device
 
 ## Supported hardware devices
-Any compatible video device through the OpenCV capture interface</a>.
+Any compatible video device through the OpenCV capture interface.
 
 ## Device configuration settings
 
 - **Type**: `OpenCVVideo` (Required)
-- **VideoURL**: Complete URL of the file or stream to capture. Either VideoURL or DeviceIndex must be specified.
-- **DeviceIndex**: Index of the video device to use. Either VideoURL or DeviceIndex must be specified.
+- **VideoURL**: Complete URL of the file or stream to capture. Either VideoURL or DeviceIndex must be specified. (Optional)
+- **DeviceIndex**: Index of the video device to use. Either VideoURL or DeviceIndex must be specified. (Optional)
 - **CaptureAPI** The capture API to use for this device. (Optional, default: `CAP_ANY`)
 - **FrameSize** The 2 dimensional frame size to use for capturing (example: `FrameSize="1920 1080"`) (Optional)
 - **AcquisitionRate** The FPS to request of the camera (Optional)

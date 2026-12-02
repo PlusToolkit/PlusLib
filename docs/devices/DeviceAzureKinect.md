@@ -36,18 +36,18 @@ The Azure Kinect SDK is released under the MIT license (<https://github.com/micr
 
 ## Device configuration settings
 
-  - **Type**: `AzureKinect`
+  - **Type**: `AzureKinect` (Required)
   - **AlignDepthStream** Choose whether to align RGB and depth streams. You must have both and RGB and a depth stream in your config to enable this option. (Optional, default: `FALSE`)
 
   - **DataSources**: One `DataSource` child element is required per stream from the Azure Kinect. (Required)
     - **DataSource**: (Required)
-    - **FrameType** Type of stream to capture. (Required)
-    - `RGB`
-    - `DEPTH`
-    - `PCL` (The points cloud is sent as an image with 3 scalar components representing the x-y-z coordinates of the points)
-    - **FrameSize** Size of the video/depth stream. This must be the first number of the Color/Depth resolutions shown in the hardware specifications (<https://github.com/MicrosoftDocs/azure-docs/blob/master/articles/kinect-dk/hardware-specification.md>).
-    - **FrameRate** Acquisition frequence for this stream. See hardware specifications (<https://github.com/MicrosoftDocs/azure-docs/blob/master/articles/kinect-dk/hardware-specification.md>).
-    - **PortUsImageOrientation**: (Optional, default: `UN`)
+      - **FrameType** Type of stream to capture. (Required)
+        - `RGB`
+        - `DEPTH`
+        - `PCL` (The points cloud is sent as an image with 3 scalar components representing the x-y-z coordinates of the points)
+      - **FrameSize** Size of the video/depth stream. This must be the first number of the Color/Depth resolutions shown in the hardware specifications (<https://github.com/MicrosoftDocs/azure-docs/blob/master/articles/kinect-dk/hardware-specification.md>).
+      - **FrameRate** Acquisition frequence for this stream. See hardware specifications (<https://github.com/MicrosoftDocs/azure-docs/blob/master/articles/kinect-dk/hardware-specification.md>).
+      - **PortUsImageOrientation**: (Optional, default: `UN`)
 
 ## Example configuration file PlusDeviceSet_Server_AzureKinect.xml
 

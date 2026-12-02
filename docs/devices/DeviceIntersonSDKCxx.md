@@ -1,7 +1,7 @@
 # Interson USB ultrasound systems (new SDK)
 
 ## Supported hardware devices
-- This device is used for image acquisition from Interson USB ultrasound systems with `SeeMore` probes with the .NET (new) interface. Probes with old C++ interface should be used with `DeviceInterson`.
+- This device is used for image acquisition from Interson USB ultrasound systems with `SeeMore` probes with the .NET (new) interface. Probes with old C++ interface should be used with [Interson USB ultrasound systems (old SDK)](DeviceInterson.md).
 - Link to manufacturer's website: <http://www.interson.com/products/seemore-153-usb-probes>
 
 ## Supported platforms
@@ -13,13 +13,13 @@
 
 ## Device configuration settings
 
-  - **Type**: `IntersonVideoSDKCxx`
+  - **Type**: `IntersonVideoSDKCxx` (Required)
   - **AcquisitionRate**: (Optional, default: `30`)
   - **LocalTimeOffsetSec**: (Optional, default: `0`)
-  - **DynRangeDb**: Dynamic Range `[dB]` of B-mode ultrasound.
-  - **FrequencyMhz**: Ultrasound transmitter frequency `[MHz].
-  - **PulseVoltage**: Set the excitation pulse voltage in volts. `[MHz].
-  - **RfDecimation**: Set whether the RF decimator is used. If value is (`1`) then the sampling rate is halved, but the imaged depth is doubled.
+  - **DynRangeDb**: Dynamic Range [dB] of B-mode ultrasound. (Optional, default: `-1`)
+  - **FrequencyMhz**: Ultrasound transmitter frequency [MHz]. (Optional, default: `-1`)
+  - **PulseVoltage**: Set the excitation pulse voltage in volts. [MHz]. (Optional, default: `30`)
+  - **RfDecimation**: Set whether the RF decimator is used. If value is "1" then the sampling rate is halved, but the imaged depth is doubled. (Optional, default: `0`)
   - **DataSources**: Exactly one `DataSource` child element is required. (Required)
     - **DataSource**: (Required)
         - **PortUsImageOrientation**: (Required)
@@ -107,6 +107,7 @@
   </PlusOpenIGTLinkServer>
 
 </PlusConfiguration>
+```
 ## Example configuration file for simultaneous B-mode and RF-mode image acquisition PlusDeviceSet_Server_IntersonSDKCxx_GP3.5_Rf.xml
 
 ```xml

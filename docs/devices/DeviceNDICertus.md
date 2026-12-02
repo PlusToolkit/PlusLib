@@ -69,7 +69,7 @@ Tracker `(Left-handed)`
 - Y+: to the right (if we face the camera)
 - Z+: away from the camera
 
-Reference DRB `(Right-handed).` The orientation of the DRB is the following: the side with the writing on it is on the far side from the camera and the screw points to the ground.
+Reference DRB (Right-handed). The orientation of the DRB is the following: the side with the writing on it is on the far side from the camera and the screw points to the ground.
   - X+: to the left (if we face the camera)
   - Y+: up (against gravity)
   - Z+: towards the camera
@@ -81,7 +81,7 @@ If no Certus device is attached to the system then the application crashes (due 
 
 ## Device configuration settings
 
-- **Type**: `CertusTracker`
+- **Type**: `CertusTracker` (Required)
 - **AcquisitionRate**: (Optional, default: `50`)
 - **LocalTimeOffsetSec**: (Optional, default: `0`)
 - **ToolReferenceFrame**: (Optional, default: `Tracker`)

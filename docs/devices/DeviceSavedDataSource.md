@@ -6,13 +6,13 @@ For hardware-free testing and simulation purposes, any previous recording (saved
 
 ## Device configuration settings
 
-- **Type**: `SavedDataSource`
+- **Type**: `SavedDataSource` (Required)
 - **AcquisitionRate**: (Optional, default: `10`)
 - **LocalTimeOffsetSec**: (Optional, default: `0`)
 - **ToolReferenceFrame**: (Optional, default: `Tracker`)
-- **SequenceMetafile**: Name of input sequence metafile with path to tracking buffer data.
+- **SequenceMetafile**: Name of input sequence metafile with path to tracking buffer data. (Required)
 - **RepeatEnabled**: Flag to enable saved dataset looping. If it's enabled, the video source will continuously play saved data (starts playing from the beginning when the end is reached). (Optional, default: `FALSE`)
-- **UseOriginalTimestamps**: Flag to read the timestamps from the file and use them in the output (Optional, default: `FALSE`)
+- **UseOriginalTimestamps**: Flag to read the timestamps from the file and use them in the output (instead of the current time). (Optional, default: `FALSE`)
 - **UseData**: Three types of data that can be used: (Optional, default: `IMAGE`)
     - `IMAGE` The device provides a video stream. Metadata stored in custom field data is ignored.
     - `TRANSFORM` The device provides a tracker stream
@@ -126,6 +126,7 @@ For hardware-free testing and simulation purposes, any previous recording (saved
   </CoordinateDefinitions>
 
 </PlusConfiguration>
+```
 ## Example configuration file for replaying imaging and tracking data separately - PlusDeviceSet_DataCollectionOnly_SavedDataset.xml
 
 ```xml

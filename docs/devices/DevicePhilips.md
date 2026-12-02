@@ -19,8 +19,8 @@ If the software is obtained from Philips then Plus have to be built with PLUS_US
 - **Type**: `iE33Video` (Required)
 - **AcquisitionRate**: (Optional, default: `30`)
 - **LocalTimeOffsetSec**: (Optional, default: `0`)
-- **IPAddress**: Network address of the ultrasound system
-- **Port**: Network port of the ultrasound system
+- **IPAddress**: Network address of the ultrasound system (Required)
+- **Port**: Network port of the ultrasound system (Optional, default: `4013`)
 - **ForceZQuantize**: Parameter sent to the Philips stream manager (Optional, default: `FALSE`)
 - **ResolutionFactor**: Parameter sent to the Philips stream manager (Optional, default: `2.5`)
 - **IntegerZ**: Parameter sent to the Philips stream manager (Optional, default: `TRUE`)

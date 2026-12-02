@@ -5,9 +5,9 @@ This device can recognize text (in the language specified by `Language`) from a 
 ## Device configuration settings
 
 - **Device**:
-    - **Type**: `VirtualTextRecognizer`
+    - **Type**: `VirtualTextRecognizer` (Required)
     - **Language**: Language to be recognized. (Optional, default: `eng`)
-    - **TessdataDirectory**: Path to the parent of the (`tessdata`) directory containing the language files. If this is not set, it will default to the (`TESSDATA_PREFIX`) environment variable.
+    - **TessdataDirectory**: Path to the parent of the "tessdata" directory containing the language files. If this is not set, it will default to the "TESSDATA_PREFIX" environment variable. (Optional)
     - **TextFields**: Multiple `Field` child elements are allowed, one for each parameter to recognize (Required)
         - **Field**: (Required)
             - **Channel**: The input channel to pull data from for recognition (Required)
@@ -16,7 +16,7 @@ This device can recognize text (in the language specified by `Language`) from a 
             - **InputRegionSize**: The size of the subimage to extract (Required)
     - **InputChannels**: Multiple `InputChannel` child elements are allowed, one for each input channel to be available to query (Required)
         - **InputChannel**: (Required)
-	          - **Id**: The id of this input channel
+	          - **Id**: The id of this input channel (Required)
 
 ## Example configuration file PlusDeviceSet_PlusServer_tesseract.xml
 

@@ -1,10 +1,10 @@
 # Thermal Infrared Seek Pro camera
 
-## This device allow you to use a Infrared Seek Pro Camera to capture and send infrared thermal images.
+This device allow you to use a Infrared Seek Pro Camera to capture and send infrared thermal images.
 
 ![Infrared Seek Camera](../images/DeviceInfraredSeekCam.png)
 
-## To use the camera in a linux system, you have to grant privileges to write to it. We have made a small
+To use the camera in a linux system, you have to grant privileges to write to it. We have made a small
 script that you may execute with root privileges that only needs to be run once. This script adds a new
 udev rule to be able to run the library for the camera as a non root user (The rule can be found at
 "PlusLib/src/Utilities/InfraredSeekCamera/seekcam.rules", where 0011 is the Seek Thermal CompactPRO model).
@@ -13,10 +13,10 @@ as how to use the configuration file in: <https://github.com/PlusToolkit/PlusLib
 
 ## Device configuration settings
 
-  - **Type**: `InfraredSeekCam`
+  - **Type**: `InfraredSeekCam` (Required)
   - **DataSources**: Exactly one `DataSource` child element is required. (Required)
      - **DataSource**: (Required)
-      - **PortUsImageOrientation**: (Required)
+       - **PortUsImageOrientation**: (Required)
 
 ## Example configuration file PlusDeviceSet_Server_InfraredSeekCamera.xml
 

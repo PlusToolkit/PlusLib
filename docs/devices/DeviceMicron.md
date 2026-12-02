@@ -20,8 +20,8 @@ The device manufacturer supports additional platforms. On request, Plus toolkit 
 ## Device configuration settings
 
 - **Type**: `MicronTracker` (Required)
-- **IniFile**: `MicronTracker.ini` Path to the initialization file.  Relative to `FileApplicationConfiguration` (`DeviceSetConfigurationDirectory`).
-- **TemplateDirectory**: `Markers` Path to the directory that contains the marker files. Relative to `FileApplicationConfiguration` (`DeviceSetConfigurationDirectory`).
+- **IniFile**: `MicronTracker.ini` Path to the initialization file.  Relative to [DeviceSetConfigurationDirectory](../file-formats/FileApplicationConfiguration.md). (Required)
+- **TemplateDirectory**: `Markers` Path to the directory that contains the marker files. Relative to [DeviceSetConfigurationDirectory](../file-formats/FileApplicationConfiguration.md). (Optional, default: `DeviceSetConfigurationDirectory`)
 - **AcquisitionRate**: (Optional, default: `20`)
 - **LocalTimeOffsetSec**: (Optional, default: `0`)
 - **ToolReferenceFrame**: (Optional, default: `Tracker`)

@@ -2,7 +2,7 @@
 
 ## Supported hardware devices
 
-- This device is used for image acquisition from Interson USB ultrasound systems with `SeeMore` probes with the C++ (old) interface. Probes with .NET interface should be used with `DeviceIntersonSDKCxx`.
+- This device is used for image acquisition from Interson USB ultrasound systems with `SeeMore` probes with the C++ (old) interface. Probes with .NET interface should be used with [Interson USB ultrasound systems (new SDK)](DeviceIntersonSDKCxx.md).
 - Link to manufacturer's website: <http://www.interson.com/products/seemore-153-usb-probes>
 
 ## Supported platforms
@@ -17,14 +17,14 @@
 ## Device configuration settings
 
 - **Device**
-    - **Type**: `IntersonVideo`
+    - **Type**: `IntersonVideo` (Required)
     - **AcquisitionRate**: (Optional, default: `30`)
     - **LocalTimeOffsetSec**: (Optional, default: `0`)
-    - **EnableProbeButtonMonitoring**: controls if probe button press count should be included in the output channel in the first translation component of the `ProbeButtonToDummyTransform.` The value is incremented each time the physical button on the probe is pressed.
+    - **EnableProbeButtonMonitoring**: controls if probe button press count should be included in the output channel in the first translation component of the `ProbeButtonToDummyTransform`. The value is incremented each time the physical button on the probe is pressed. (Optional, default: `FALSE`).
         - `FALSE` Probe button press count is not included in the output.
         - `TRUE` Probe button press count is included in the output.
     - **ImageSize**
-    - **UsImagingParameters**: (Required)
+    - [**UsImagingParameters**](../UsImagingParameters.md) (Required)
         - **Contrast**
         - **DepthMm**
         - **DynRangeDb**

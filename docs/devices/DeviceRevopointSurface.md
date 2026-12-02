@@ -27,7 +27,7 @@ can be retrieved:
 
 ## Device configuration settings
 
-- **Type**: `Revopoint3DCamera`
+- **Type**: `Revopoint3DCamera` (Required)
 - **DataSources**: One `DataSource` child element is required per stream. (Required)
     - **DataSource**: Unique data source (Required)
         - **FrameType**: Type of stream to capture. (Required)
@@ -35,7 +35,7 @@ can be retrieved:
             - `PCL` (The points cloud is sent as an image with 3 scalar components representing the x-y-z coordinates of the points)
         - **FrameWidth**: Width of the depth stream. (Required)
             - Check Depth image in hardware specifications (<https://3dcamera.revopoint3d.com/html/areascan/index.html>)
-        - **FrameRate Acquisition**: Frequency for the depth stream. (Required)
+        - **FrameRate**: Acquisition frequency for the depth stream. (Required)
             - Check Depth image in hardware specifications (<https://3dcamera.revopoint3d.com/html/areascan/index.html>).
         - **DepthRange**: Depth range of acquisition in mm. (Optional, default: `5 500`)
             - Check Optimal/Max working distance in hardware specifications (<https://3dcamera.revopoint3d.com/html/areascan/index.html>).

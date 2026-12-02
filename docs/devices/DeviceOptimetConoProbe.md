@@ -18,15 +18,15 @@ The device manufacturer supports additional platforms. On request, Plus toolkit 
 
 ## Device configuration settings
 
-- **Type**: `OptimetConoProbe`
+- **Type**: `OptimetConoProbe` (Required)
 - **ToolReferenceFrame**: (Optional, default: `Tracker`)
 - **LocalTimeOffsetSec**: (Optional, default: `0`)
 - **AcquisitionRate**: (Optional, default: `100`)
-- **LensOriginAlignment**: Defines the position of the lens origin w.r.t. a tracking tool. Defined as the unit vector
-- **DelayBetweenMeasurements**: The time between successive measurements in micro seconds.
-- **Frequency**: The measurement working frequency.
-- **CoarseLaserPower**: The measurement coarse laser power.
-- **FineLaserPower**: The measurement fine laser power.
+- **LensOriginAlignment**: Defines the position of the lens origin w.r.t. a tracking tool. Defined as the unit vector (dx, dy, dz) pointing in the direction of the laser beam and the translation from the tracking tool origin to the lens origin (lx, ly, lz): [dx, dy, dz, lx, ly, lz]. (Optional, default: `1.0 1.0 1.0 0.0 0.0 0.0`)
+- **DelayBetweenMeasurements**: The time between successive measurements in micro seconds. (Optional, default: `1`)
+- **Frequency**: The measurement working frequency. (Optional, default: `1000`)
+- **CoarseLaserPower**: The measurement coarse laser power. (Optional, default: `13`)
+- **FineLaserPower**: The measurement fine laser power. (Optional, default: `0`)
 - **DataSources**: Exactly two `DataSource` child element are required. (Required)
     - **DataSource**: (Required)
         - **PortName**: (Required)

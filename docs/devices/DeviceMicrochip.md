@@ -17,12 +17,12 @@
 
 ## Device configuration settings
 
-- **Type**: `Microchip`
+- **Type**: `Microchip` (Required)
 - **AcquisitionRate**: (Optional, default: `20`)
 - **LocalTimeOffsetSec**: (Optional, default: `0`)
 - **ToolReferenceFrame**: (Optional, default: `Tracker`)
-- **SerialPort**: Used COM port number for serial communication
-- **BaudRate**: Baud rate for serial communication.
+- **SerialPort**: Used COM port number for serial communication (ComPort: 1 => Port name: "COM1"). (Optional, default: `5`)
+- **BaudRate**: Baud rate for serial communication. (Optional, default: `115200`)
 - **DataSources**: Exactly one `DataSource` child element is required. (Required)
     - **DataSource**: (Required)
         - **PortName**: = `OrientationSensor` (Required)

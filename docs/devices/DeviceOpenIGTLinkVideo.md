@@ -6,23 +6,23 @@ There are commercial systems that provide tracking video and image data through 
 
 ## Device configuration settings
 
-- **Type**: `OpenIGTLinkVideo`
-- **ServerAddress**: Host name or IP address of the OpenIGTLink server that sends the data to this device.
-- **ServerPort**: Port of the OpenIGTLink server that sends the data to this device.
+- **Type**: `OpenIGTLinkVideo` (Required)
+- **ServerAddress**: Host name or IP address of the OpenIGTLink server that sends the data to this device. (Required)
+- **ServerPort**: Port of the OpenIGTLink server that sends the data to this device. (Required)
 - **ImageMessageEmbeddedTransformName**: If `IMAGE` message is received and this attribute is defined then
   the transform embedded in the message will be recorded as a transform, with the specified name
  (e.g., "ImageToReference"). If the attribute is not defined then the embedded transform is ignored.
   If the message type is not `IMAGE` then the attribute is ignored. (Optional)
-- **MessageType**: The device will request this message type from the remote server. If the MessageType is not specified then the default message type will be used
+- **MessageType**: The device will request this message type from the remote server. If the MessageType is not specified then the default message type will be used (specified in the remote server) (Optional)
     - `IMAGE` Request sending only image data in `IMAGE` OpenIGTLink messages.
     - `TRACKEDFRAME` Request sending image+tracking data in `TRACKEDFRAME` OpenIGTLink messages.
-- **IgtlMessageCrcCheckEnabled**: Enable CRC check on the received OpenIGTLink messages
-- **UseReceivedTimestamps**: Use the timestamps that are stored in the OpenIGTLink messages.
+- **IgtlMessageCrcCheckEnabled**: Enable CRC check on the received OpenIGTLink messages ( `TRUE` or `FALSE`). (Optional, default: `FALSE`)
+- **UseReceivedTimestamps**: Use the timestamps that are stored in the OpenIGTLink messages. (Optional, default: `TRUE`)
     - `TRUE` Timestamp in the OpenIGTLink message header is used as acquisition time for the item. If the remote server is on a different computer then the clocks of the remote server computer and the computer that runs PlusServer must be accurately synchronized (e.g., using NTP).
     - `FALSE` Time of receiving the message is used as timestamp. Variable network delays may cause jitter in the timestamps.
-- **ReconnectOnReceiveTimeout**: If this option is enabled and the server becomes unresponsive then the device tries to reconnect repeatedly
-- **ReceiveTimeoutSec**: Time to allow for the device to receive a message, in seconds.
-- **SendTimeoutSec**: Time to allow for the device to send a message, in seconds.
+- **ReconnectOnReceiveTimeout**: If this option is enabled and the server becomes unresponsive then the device tries to reconnect repeatedly ( `TRUE` or `FALSE`). It is usually desirable, because it makes the connection more robust, however in cases where server reconnection requires user approval it may be more convenient to turn this feature off. (Optional, default: `TRUE`)
+- **ReceiveTimeoutSec**: Time to allow for the device to receive a message, in seconds. (Optional, default: `0.5`)
+- **SendTimeoutSec**: Time to allow for the device to send a message, in seconds. (Optional, default: `0.5`)
 - **AcquisitionRate**: The device checks for new available messages on the remove server at this rate. (Optional, default: `30`)
 - **LocalTimeOffsetSec**: (Optional, default: `0`)
 - **DataSources**: Exactly one `DataSource` child element is required. (Required)
@@ -66,7 +66,7 @@ This device can be used for transferring tracked video data to another computer 
 - the computer where the data is acquired is not fast enough (for example, if frames are skipped during volume reconstruction: "Volume reconstruction cannot keep up with the acquisition. Skip ... seconds of the data stream to catch up.")
 - 32-bit devices are used or a 32-bit computer is used for data acquisition, but high-resolution volume reconstruction requires 64-bit memory space
 
-## Example configuration file for data acquisition and sending (it acquires data from a file and forwards it through OpenIGTLink TRACKEDFRAME message to the processing server):
+Example configuration file for data acquisition and sending (it acquires data from a file and forwards it through OpenIGTLink TRACKEDFRAME message to the processing server):
 
 ```xml
 <PlusConfiguration version="2.1">
@@ -104,7 +104,7 @@ This device can be used for transferring tracked video data to another computer 
 </PlusConfiguration>
 ```
 
-## Example configuration file for data receiving and processing (it acquires data from the acquisition server and allows recording, volume reconstruction, and broadcasting of IMAGE and TRANSFORM messages):
+Example configuration file for data receiving and processing (it acquires data from the acquisition server and allows recording, volume reconstruction, and broadcasting of IMAGE and TRANSFORM messages):
 
 ```xml
 <PlusConfiguration version="2.1">

@@ -28,7 +28,7 @@ No need to install any extra software. The StealthStation needs to be connected 
 
 ## Device configuration settings
 
-- **Type**: `StealthLink`
+- **Type**: `StealthLink` (Required)
 - **AcquisitionRate**: (Optional, default: `30`)
 - **LocalTimeOffsetSec**: (Optional, default: `0`)
 - **ToolReferenceFrame**: (Optional, default: `Tracker`)
@@ -43,7 +43,7 @@ No need to install any extra software. The StealthStation needs to be connected 
         - **PortName**: (Required)
             - Any instrument name. Instrument names defined in StealthStation must match tools' port names defined in the configuration file (example: `Passive Planar, Blunt`, `Navigus Probe`).
           - Any frame name. Frame names defined in StealthStation must match tools' port names defined in the configuration file (example: `Small Passive Cranial Frame`).
-          - `RasRegistration.` Refers to the image's RAS coordinate system (therefore it is recommended to set the Tool Id to `Ras`). This virtual tool will only give valid value when an image is acquired from the server (GetImage or GetExamData).
+          - `RasRegistration`. Refers to the image's RAS coordinate system (therefore it is recommended to set the Tool Id to `Ras`). This virtual tool will only give valid value when an image is acquired from the server (GetImage or GetExamData).
         - **AlwaysTrack**: (Optional, default: `FALSE`)
             - The StealthStation will normally only track the current tool that is closest to the reference frame.
             - If specified as `TRUE`, this tool will always be tracked, even when it is not the closest tool to the reference frame.
@@ -69,8 +69,8 @@ It will get the current exam information and the registration information and se
 Ras is calculated after having read the information from the received dicom files ((0020,0032) ImagePositionPatient and (0020,0037) ImageOrientationPatient).
 
  - `dicom-directory` you can specifiy a folder and this folder will be where the DICOM files are stored. (Optional, default: plus output directory).
- - `volumeEmbeddedTransformToFrame.` you can define in what coordinate system you want the image to be in `(`Reference`)` or `(`Ras`).` (Optional, default: Ras)
- - `keepReceivedDicomFiles.` If this exists then the DICOM files will be stored if not deleted. The default is delete.
+ - `volumeEmbeddedTransformToFrame`. you can define in what coordinate system you want the image to be in `Reference` or `Ras`. (Optional, default: `Ras`)
+ - `keepReceivedDicomFiles`. If this exists then the DICOM files will be stored if not deleted. The default is delete.
 
 ### Usage in 3D Slicer
 

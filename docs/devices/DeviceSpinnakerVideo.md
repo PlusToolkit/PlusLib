@@ -22,24 +22,24 @@ Please build PLUS Point Grey Spinnaker support against the following Spinnaker S
 ## Device configuration settings
 Please check your device's technical specifications (available from the [FLIR downloads portal](https://www.ptgrey.com/support/downloads)) for the appropriate min & max values of these parameters for your hardware.
 
-- **Type**: `SpinnakerVideo`
-- **CameraNumber**: Camera number to connect to.
+- **Type**: `SpinnakerVideo` (Required)
+- **CameraNumber**: Camera number to connect to. (Optional, default: `0`)
 - **PixelEncoding**: (Optional, default: `RGB24`)
     - `RGB24` Standard RGB 24-bit pixel encoding.
     - `MONO8` 8-bit monochrome pixel encoding.
-- **FrameSize**: Size of the image frame
-- **FrameRate**: Number of frames acquired per second.
-- **ExposureMode**: Enable manual / automatic control of the camera's exposure.
+- **FrameSize**: Size of the image frame (width x height) (Optional, default: `640x480`)
+- **FrameRate**: Number of frames acquired per second. (Optional, default: `30`)
+- **ExposureMode**: Enable manual / automatic control of the camera's exposure. (Optional, default: `AUTO_CONTINUOUS`)
     - `TIMED` Manual control, the ExposureMicroSec attribute must be provided to use this option.
     - `AUTO_ONCE` Automatically set the exposure once on camera start.
     - `AUTO_CONTINUOUS` Continuously adjust the exposure of the camera during the acquisition.
 - **ExposureMicroSec**: Exposure time as a float in micro seconds.
-- **GainMode**: Enable manual / automatic control of the camera's gain.
+- **GainMode**: Enable manual / automatic control of the camera's gain. (Optional, default: `AUTO_CONTINUOUS`)
     - `MANUAL` Manual control, the GainDB attribute must be provided to use this option.
     - `AUTO_ONCE` Automatically set the gain once on camera start.
     - `AUTO_CONTINUOUS` Continuously adjust the gain of the camera during the acquisition.
 - **GainDB**: Gain as a float in decibels.
-- **WhiteBalanceMode**: Enable manual / automatic control of the camera's white balance.
+- **WhiteBalanceMode**: Enable manual / automatic control of the camera's white balance. (Optional, default: `AUTO_CONTINUOUS`)
     - `MANUAL` Manual control, the WhiteBalanceRed & WhiteBalanceBlue attributes must be provided to use this option.
     - `AUTO_ONCE` Automatically set the white balance once on camera start.
     - `AUTO_CONTINUOUS` Continuously adjust the white balance of the camera during the acquisition.
@@ -95,6 +95,7 @@ Please check your device's technical specifications (available from the [FLIR do
   </PlusOpenIGTLinkServer>
 
 </PlusConfiguration>
+```
 ## Config file demonstrating some manual controls
 
 ```xml

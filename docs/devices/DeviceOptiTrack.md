@@ -43,15 +43,15 @@ Known limitation: Some web cameras and OptiTrack Duo cannot be used on the same 
     - 6: Modify the sample PLUS calibration file PlusDeviceSet_Server_OptiTrack_AddMarkersUsingTRA.xml to reflect the name of your Motive profile xml file and update the DataSources element to contain one entry for each rigid body (with the same ID as the rigid body's Motive name attribute, and TRA file containing the relative path of the rigid body's associated TRA file).
 
 ## Device configuration settings
-- **DeviceType**: Must be `OptiTrack`. (Required)
+- **Type**: `OptiTrack` (Required)
 - **ToolReferenceFrame**: (Optional, default: `Tracker`)
 - **ProjectFile**: The Motive project file (.TTP) to load (Required)
-- **AttachToRunningMotive**: Set to `TRUE` to make Plus connect to an already running instance of Motive application (on the same computer where Plus is running). If set to `FALSE`, PLUS will internally start Motive application with its graphical user interface hidden.
-- **MotiveDataDescriptionsUpdateTimeSec**: Only used if Motive GUI is shown. Defines time how frequently list of tools is queried from Motive. Each update consumes a small amount of memory, therefore it is recommended to use >=0 value only during development. If set to a negative value, tool descriptions are only updated when connecting to the device.
+- **AttachToRunningMotive**: Set to `TRUE` to make Plus connect to an already running instance of Motive application (on the same computer where Plus is running). If set to `FALSE`, PLUS will internally start Motive application with its graphical user interface hidden. (Required)
+- **MotiveDataDescriptionsUpdateTimeSec**: Only used if Motive GUI is shown. Defines time how frequently list of tools is queried from Motive. Each update consumes a small amount of memory, therefore it is recommended to use >=0 value only during development. If set to a negative value, tool descriptions are only updated when connecting to the device. (Optional, default: `1.0`)
 - **DataSources**: One `DataSource` child element is required for each rigid body to be tracked. (Required)
     - **DataSource**: (Required)
         - **Id**: The rigid body name. The same name should be assigned to the rigid body in Motive. (Required)
-        - **RigidBodyFile**: The filename of the TRA file that defines the rigid body. (Optional)
+        - **RigidBodyFile**: The filename of the TRA file that defines the rigid body. (Optional, default: `NULL`)
 
 ## Simple Configuration
 

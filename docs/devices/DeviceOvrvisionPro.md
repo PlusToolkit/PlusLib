@@ -2,7 +2,7 @@
 
 ## Supported hardware devices
 
-- Support for the <http://ovrvision.com/entop/>Ovrvision Pro USB3.0 Stereo Camera</a>.
+- Support for the [Ovrvision Pro USB3.0 Stereo Camera](http://ovrvision.com/entop/).
 
 ## Supported platforms
 
@@ -17,11 +17,11 @@ Need to install the drivers and software from [VGA2USB-LR download](http://www.e
 
 ## Device configuration settings
 
-- **Type**: `OvrvisionPro`
-- **DirectShowFilterID**: Defines the filter ID that corresponds to this device. Windows Only.
+- **Type**: `OvrvisionPro` (Required)
+- **DirectShowFilterID**: Defines the filter ID that corresponds to this device. Windows Only. (Required)
 - **Resolution**: and **Framerate** define the requested capture format of the camera. Typical value is `640x480@30`. Supported values are (USB3) `2560x1920@15fps`, `1920x1080@30fps`, `1280x960@45fps`, `960x950@60fps`, `1280x800@60fps`, `640x480@90fps`, `320x240@120fps`, (USB2) `1280x960@15fps`, `640x480@30fps` (Required)
-- **CameraSync**: Defines whether to keep the stereo camera acquisition in sync or not
-- **Vendor**: Identifies which vendor of GPU is available in the computer. Supported values must match [clGetPlatformInfo]
+- **CameraSync**: Defines whether to keep the stereo camera acquisition in sync or not (Optional, default: `false`)
+- **Vendor**: Identifies which vendor of GPU is available in the computer. Supported values must match [clGetPlatformInfo](https://www.khronos.org/registry/OpenCL/sdk/1.0/docs/man/xhtml/clGetPlatformInfo.html) (Optional, default: `""`)
 - **ProcessingModeName**: Defines what post-processing to perform on the image. Supported values are `OV_CAMQT_DMSRMP`, `OV_CAMQT_DMS`, `OV_CAMQT_NONE` (Optional, default: `OV_CAMQT_NONE`)
 - **LeftEyeDataSourceName**: Identifies which data source is for the left eye (Required)
 - **RightEyeDataSourceName**: Identifies which data source is for the right eye (Required)
@@ -112,4 +112,4 @@ Need to install the drivers and software from [VGA2USB-LR download](http://www.e
     </DefaultClientInfo>
   </PlusOpenIGTLinkServer>
 </PlusConfiguration>
->
+```

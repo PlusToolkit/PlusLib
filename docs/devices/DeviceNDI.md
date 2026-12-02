@@ -19,21 +19,27 @@ Any NDI tracking device is supported that uses the common API, such as [Polaris 
 
 ## Device configuration settings
 
-  - **Type**: `NDITracker`
+  - **Type**: `NDITracker` (Required)
   - **AcquisitionRate**: (Optional, default: `50`)
   - **LocalTimeOffsetSec**: (Optional, default: `0`)
   - **ToolReferenceFrame**: (Optional, default: `Tracker`)
   - **SerialPort**: Parameter must correlate to the com port number used by the NDI SCU Port. This port number was determined during driver installation, to check its value go to control panel->Device Manager->Ports(COM&LPT) and you should see an icon labelled NDI Polaris Spectra SCU Port(COMx), with x representing the COM port number you need to specify in the config file. If SerialPort = -1 or not specified, then probe the first 20 serial ports. (Optional, default: `-1`)
   - **BaudRate**: specifies the speed of the COM port, the recommended value is 115200. Valid values: `9600`, `14400`, `19200`, `38400`, `5760`, `115200`, `921600`, `1228739`. Values of `14400` and `19200` have been known to cause issues and are not recommended (Optional, default: `9600`)
-  - **NetworkHostname**: this is the hostname of a network enabled NDI device (NDI Vega). If this attribute is specified, all serial port fucntionality is disabled. (Optional)
+  - **NetworkHostname**: this is the hostname of a network enabled NDI device (NDI Vega). If this attribute is specified, all serial port fucntionality is disabled (Optional, default: `""`)
   - **NetworkPort**:  the port number for API connections (not the camera port!) (Optional, default: `8765`)
   - **CheckDSR**: whether or not to check the DSR when using a serial connection. (Optional, default: `TRUE`)
   - **MeasurementVolumeNumber**: Measurement volume number. It can be used for defining volume type (dome, cube) and size. First valid volume number is 1. 0 means that the default volume is used. If an invalid value is set (for example -1) then the list of available volumes is logged. See VSEL command in the NDI API documentation for details. (Optional, default: `0`)
 
+  - **TrackingFrequencyNumber**: Tracking frequency number. The tracking refreshing rate is set with respect to the frame frequency (60Hz on Polaris). The values are:
+  0 = 1/3 of frame frequency => tracking at 20Hz
+  1 = 1/2 of frame frequency => tracking at 30Hz
+  2 = 1/1 of frame frequency => tracking at 60Hz
+  The default value is 0. See IRATE command in the NDI API documentation for details. (Optional, default: `0`)
+
   - **DataSources**:
     - **DataSource**: there must be one child tool element (Required)
-        - **Type**: `Tool`
-        - **Id**: A string that identifies the tool element.
+        - **Type**: `Tool` (Required)
+        - **Id**: A string that identifies the tool element. (Required)
         - **PortName**: For wired tools only (should not be defined for wireless tools). Contains the port number, starting from 0 (e.g., name of the first port is "0", name of the second port is "1"). If multi-channel tools are used then the PortName is constructed as (ChannelNumber)(PortNumber). For example, for two 5-DOF sensors plugged into the first connector: PortName="0" and PortName="100"; for two 5-DOF sensors plugged into the second connector: PortName="1" and PortName="101". (Optional)
         - **RomFile**: For wireless tools only (should not be defined for wired tools, unless the ROM content in the tool has to be overridden). Name of the tool definition file (*.rom file). The file location is relative to the configuration file location. Standard tool rom files are available on the NDI Polaris Spectra Tool Kit cd in the Tool Definition Files folder. (Optional)
         - **BufferSize**: (Optional, default: `150`)

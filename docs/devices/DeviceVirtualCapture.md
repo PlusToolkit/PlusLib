@@ -2,19 +2,21 @@
 
 This device allows writing acquired data to disk. Data can be recorded in memory and written to disk (for short, high-throughput acquisitions) or directly written to disk (for continuous acquisition of large amount of data, requires fast disk access for high-throughput acquisition).
 
-The file is saved as `FileSequenceMetafile` format. If single file output format is used (file extension is ) then stopping of the recording may take some time (as temporary recording output has to be merged into one file). If multiple long sequences have to be recorded then use the header+data file format (.mhd extension of the filename): in this case a the capture device can start a new acquisition immediately after stopping the previous recording.
+The file is saved as [Sequence metafile](../file-formats/FileSequenceFile.md#sequence-metafile) format. If single file output format is used (file extension is ) then stopping of the recording may take some time (as temporary recording output has to be merged into one file). If multiple long sequences have to be recorded then use the header+data file format (.mhd extension of the filename): in this case a the capture device can start a new acquisition immediately after stopping the previous recording.
 
 ## Device configuration settings
 
-- **Type**: `VirtualCapture`
+- **Type**: `VirtualCapture` (Required)
 - **AcquisitionRate**: Defines how frequently the device copies frames from the input data source to the disk. (Optional, default: `30`)
 - **LocalTimeOffsetSec**: (Optional, default: `0`)
-- **BaseFilename**: File to write, path relative to output directory.
-- **EnableFileCompression**: Flag to write it compressed.
+- **BaseFilename**: File to write, path relative to output directory. (Optional, default: `TrackedImageSequence.nrrd`)
+- **EnableFileCompression**: Flag to write it compressed. (Optional, default: `FALSE`)
     - **Warning! Beware file limits on old FAT32 disks (4GB maximum file size)**
-- **EnableCapturingOnStart**: Enable capturing when device is connected
-- **RequestedFrameRate**: Requested frame rate for recording [frames/second]. If the input data source provides data at a higher rate then frames will be skipped. If the input data has lower frame rate then requested then all the frames in the input data will be recorded.
-- **FrameBufferSize**: Number of frames stored in memory before dumping to file. Increases memory need but allows higher recording frame rate ## Example configuration file PlusDeviceSet_Server_Sim_NwirePhantom.xml
+- **EnableCapturingOnStart**: Enable capturing when device is connected (without a request to start capturing) (Optional, default: `FALSE`)
+- **RequestedFrameRate**: Requested frame rate for recording [frames/second]. If the input data source provides data at a higher rate then frames will be skipped. If the input data has lower frame rate then requested then all the frames in the input data will be recorded. (Optional, default: `15.0`)
+- **FrameBufferSize**: Number of frames stored in memory before dumping to file. Increases memory need but allows higher recording frame rate (writing to memory is faster than to disk). By default it is disabled (frames are written directly to disk). (Optional, default: `-1`)
+
+## Example configuration file PlusDeviceSet_Server_Sim_NwirePhantom.xml
 
 ```xml
 <PlusConfiguration version="2.1">

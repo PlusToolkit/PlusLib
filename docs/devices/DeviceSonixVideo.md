@@ -3,7 +3,7 @@
 ## Supported hardware devices
 
 - Supported models: Ultrasonix SonixRP, SonixMDP, SonixTouch, SonixTablet, etc.
-- As all models use the same research interface, there is no difference in using Plus with any of the Ultrasonix scanner models (e.g., a sample config file for SonixRP works well for a SonixMDP scanner). However, the ultrasound firmware and Exam software on the scanner has to match the Ultrasonix SDK version that Plus uses. Plus with Ultrasonix SDK 5.7.x works through Ulterius interface with Exam software 5.7.x-6.0.2. Plus with Ultrasonix SDK 6.1.x works through Ulterius interface with Exam software 6.0.7 and later. Use the `ApplicationPlusVersion` to find out which Ultrasonix SDK version is used by Plus.
+- As all models use the same research interface, there is no difference in using Plus with any of the Ultrasonix scanner models (e.g., a sample config file for SonixRP works well for a SonixMDP scanner). However, the ultrasound firmware and Exam software on the scanner has to match the Ultrasonix SDK version that Plus uses. Plus with Ultrasonix SDK 5.7.x works through Ulterius interface with Exam software 5.7.x-6.0.2. Plus with Ultrasonix SDK 6.1.x works through Ulterius interface with Exam software 6.0.7 and later. Use the [Version information (PlusVersion)](../applications/ApplicationPlusVersion.md) to find out which Ultrasonix SDK version is used by Plus.
 - If a probe with built-in tracking sensor is used (L14-5/38 GPS or C5-2/60 GPS) then Plus can use the probe calibration information provided by the manufacturer. Select the configuration file: "PlusServer: Ultrasonix US ... - calibrated".
 - Supported interfaces: Ulterius and Porta.
 - Link to manufacturer's website: <http://www.analogicultrasound.com/ultrasonix>
@@ -33,8 +33,8 @@ Notes:
 - **Device**
     - **AcquisitionRate**: (Optional, default: `30`)
     - **LocalTimeOffsetSec**: (Optional, default: `0`)
-    - **Timeout**: Timeout `[ms]` for receiving new frames by network function calls. If not specified then the current setting is used.
-    - **UsImagingParameters**: Imaging parameters container (Required)
+    - **Timeout**: Timeout [ms] for receiving new frames by network function calls. If not specified then the current setting is used. (Optional)
+    - [**UsImagingParameters**](../UsImagingParameters.md): Imaging parameters container (Required)
         - **Contrast**
         - **DepthMm**
         - **DynRangeDb**
@@ -59,32 +59,32 @@ Notes:
 
 ### Ulterius interface specific Device attributes:
 
-  - **Type**: `SonixVideo`
-  - **IP**: Host name or IP address of the Ultrasound system. If Plus runs on the Ultrasound system then the 127.0.0.1 address can be used.
-  - **AutoClipEnabled**: Automatically clip the image to the region of interest specified by the ultrasound system.
+  - **Type**: `SonixVideo` (Required)
+  - **IP**: Host name or IP address of the Ultrasound system. If Plus runs on the Ultrasound system then the 127.0.0.1 address can be used. (Required)
+  - **AutoClipEnabled**: Automatically clip the image to the region of interest specified by the ultrasound system. (Optional, default: `FALSE`)
       - `TRUE`: Image will be clipped to the region of interest that was specified at the time when the connection to the device was established. The image size depends on the imaging depth.
       - `FALSE`: Regardless of imaging depth, zoom, etc. settings, the image size is always the same. Black border appears outside the region of interest.
-  - **ImageToTransducerTransformName**: If specified then Image To Transducer transform is added as a custom field to the image data with the specified name
-  - **SoundVelocity**: The speed of sound `[m/s].`  The minimum and maximum allowed value is specified on the Ultrasound computer, in the Exam software directory in the `imaging.set.xml` file
-  - **DynRange**: Dynamic range `[dB]` of B-mode ultrasound. If not specified the current value is kept.
-  - **Sector**: Sector `[%]` of B-mode ultrasound; valid range: 0-100. If not specified the current value is kept. (Optional, default:  )
-  - **CompressionStatus**: When imaging with the EC59 probe, if compression is disabled
-  - **TimeGainCompensation**: Time gain compensation `[8` int values] If not specified then the current setting is used.
-  - **SharedMemoryStatus**: When this flag is enabled
-  - **ConnectionSetupDelayMs**: Time required for setting up the connection. The value depends on the probe type, typical values are between 2000-3000 `[ms].`
-  - **ImageGeometryOutputEnabled**: Add image geometry information Porta interface specific Device attributes:
+  - **ImageToTransducerTransformName**: If specified then Image To Transducer transform is added as a custom field to the image data with the specified name (see [Definition of commonly used coordinate systems](../CommonCoordinateSystems.md)). Recommended value "ImageToTransducer". If the TransducerToProbe constant transform is specified in the configuration file then this transform allows automatic computation of the ImageToProbe transform at any imaging depth. (Optional)
+  - **SoundVelocity**: The speed of sound [m/s].  The minimum and maximum allowed value is specified on the Ultrasound computer, in the Exam software directory in the `imaging.set.xml` file (the parameter is `soundvelocity`). If an out of range value is specified in the configuration file then the Ultrasound system will ignore it. If the attribute is not specified then the current setting is kept. (Optional)
+  - **DynRange**: Dynamic range [dB] of B-mode ultrasound. If not specified the current value is kept. (Optional)
+  - **Sector**: Sector [%] of B-mode ultrasound; valid range: 0-100. If not specified the current value is kept. (Optional)
+  - **CompressionStatus**: When imaging with the EC59 probe, if compression is disabled (**CompressionStatus** = `0`), then a lot of BMode frames are lost. The reason for this is the fact that scan-conversion is performed on the CPU. Set **CompressionStatus** = `1` to prevent frame loss. (Optional, default: `0`)
+  - **TimeGainCompensation**: Time gain compensation [8 int values] If not specified then the current setting is used. (Optional)
+  - **SharedMemoryStatus**: When this flag is enabled ("1") and local access is used the TCP is bypasssed. (Optional, default: `0`)
+  - **ConnectionSetupDelayMs**: Time required for setting up the connection. The value depends on the probe type, typical values are between 2000-3000 [ms]. (Optional, default: `3000`)
+  - **ImageGeometryOutputEnabled**: Add image geometry information (depth, spacing, transducer origin) to the output. When imaging depth is changed then usually transducer origin position and pixel spacing is changed as a result. SonixVideo can provide depth, pixel spacing, and transducer origin (position of the center transducer element in the image, in pixels) information as frame fields that can be broadcasted through OpenIGTLink as STRING messages, using the names "DepthMm", "PixelSpacingMm", and "TransducerOriginPix" (see [Example configuration file for B-mode acquisition using Ulterius interface](#example-configuration-file-for-b-mode-acquisition-using-ulterius-interface)). (Optional, default: `FALSE`)
 
 ### Porta interface specific Device attributes:
 
-- **Type**: `SonixPortaVideo`
-- **ImagingMode**: Only BMode supported.
+- **Type**: `SonixPortaVideo` (Required)
+- **ImagingMode**: Only BMode supported. (Optional, default: `BMode`)
 - **FramePerVolume** Number of frames that will acquired in one sweep of the motor. Range: 3-125 (always odd as there always is a central frame). (Optional, default: 80)
-- **BModeFrameSize**: Size of the BMode frame buffer `[pixels]`
+- **BModeFrameSize**: Size of the BMode frame buffer [pixels] (Optional, default: `480 436`)
 - **StepPerFrame**: The number of steps the motor will move while acquiring a single frame. Range: 2, 4, 8, 16, 32. Larger value results in faster scanning. (Optional, default: `4`)
 - **Usm**: Ultrasound module version. Typical values: 2, 3, 4. If an incorrect value is set then Porta initialization will fail, therefore the Usm and Pci values can be determined by trial and error. (Required)
 - **Pci**: PCI card version.  Typical values: 2, 3, 4. If an incorrect value is set then Porta initialization will fail, therefore the Usm and Pci values can be determined by trial and error. (Required)
-- **HighVoltage**: Set it to 1 in case of a high-voltage board is used
-- **Channels**: Porta initialization parameter. Typical value is (`64`).
+- **HighVoltage**: Set it to 1 in case of a high-voltage board is used (only for Usm="2"), otherwise set it to 0. (Required)
+- **Channels**: Porta initialization parameter. Typical value is "64". (Required)
 - **PortaLUTPath**: Path to the Porta LUT directory. Typical value: "D:/Ultrasonix Settings/LUTS/" (Required)
 - **PortaSettingPath**: Path to the Porta Setting directory. Example value: "D:/sdk/porta/dat/" (Required)
 - **PortaLicensePath**: Path to the licenses text file. Example value: "D:/Ultrasonix Settings/" (Required)

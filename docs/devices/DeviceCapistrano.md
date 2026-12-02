@@ -27,8 +27,8 @@
 
 ## Device configuration settings
 
-  - **Type**: `CapistranoVideo`
-  - **ImageSize**: Image size in pixels
+  - **Type**: `CapistranoVideo` (Required)
+  - **ImageSize**: Image size in pixels (Optional, default: `800 512`)
   - **DataSources**: Exactly one `DataSource` child element is required (Required)
       - **DataSource**: (Required)
           - **PortUsImageOrientation**: (Required)

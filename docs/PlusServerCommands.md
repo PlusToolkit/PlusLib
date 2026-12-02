@@ -101,7 +101,7 @@ PlusServerRemoteControl.exe --command=GET_EXAM_DATA --device=StealthLinkDevice -
 
 #### Example:
 
-```xml
+```text
 <Command Name="StartRecording" ... custom parameters ... />
 ```
 
@@ -113,7 +113,7 @@ PlusServerRemoteControl.exe --command=GET_EXAM_DATA --device=StealthLinkDevice -
     - `Status`: `SUCCESS` or `FAIL`
     - Custom parameters: attributes and/or child elements
 #### Example:
-```xml
+```text
 <CommandReply Status="SUCCESS" Message="StartRecording completed successfully" ... other custom parameters ... />
 ```
 
@@ -131,7 +131,7 @@ PlusServerRemoteControl.exe --command=GET_EXAM_DATA --device=StealthLinkDevice -
     - **OutputFilename**: overrides the value that was defined in StartRecording
 - **ReconstructVolume**: reconstruct a volume from a file and writes the result to a file and/or sends through OpenIGTLink; sets OutputOrigin and OutputExtent so that all the frames fit
     - **VolumeReconstructorDeviceId**: name of the volume reconstructor device that contains the reconstruction parameters (if not specified then the first volume reconstructor device will be used)
-    - **InputSeqFilename**: name of the input sequence metafile name that contains the list of frames ** (Required)
+    - **InputSeqFilename**: name of the input sequence metafile name that contains the list of frames (Required)
     - **OutputVolFilename**: name of the output volume file name (optional)
     - **OutputVolDeviceName**: name of the OpenIGTLink device for the IMAGE message (optional)
 - **StartVolumeReconstruction**: start adding acquired frames to the volume
@@ -163,16 +163,16 @@ PlusServerRemoteControl.exe --command=GET_EXAM_DATA --device=StealthLinkDevice -
 - **GetTransform**: retrieves a transform in the transform repository
     - **TransformName**: transform name in CoordinateSystem1ToCoordinateSystem2 format
 - **SaveConfig**: save the config file
-    - **Filename: target filename, if not specified then the current device set configuration file will be updated
+    - **Filename**: target filename, if not specified then the current device set configuration file will be updated
 - **GetExamData**: acquire the current image from the StealthStation. This command can only be used for stealthlink connection.
     - **volumeEmbeddedTransformToFrame**: Specify in which coordinate system the volume will be represented. Example: Ras, Reference, Tracker, or any other coordinate system defined in PLUS (The default value is Ras)
     - **dicomDirectory**: The directory where the dicom images will be stored. (The default value is the same as PLUS output directory)
     - **keepReceivedDicomFiles**: StealthLink sends the volume as dicom images. Leave this if you want to keep the dicom files in your computer's directory. (The default value is FALSE, as in the files will be deleted after volume has been created)
 - **SendText**: sends text to the device. This command can only be used for GenericSerialDevice. Returns the command response received from the serial device.
-    - **DeviceId**: Device ID of the GenericSerialDevice ** (Required)
-    - **Text**: String to be sent to the serial device ** (Required)
+    - **DeviceId**: Device ID of the GenericSerialDevice (Required)
+    - **Text**: String to be sent to the serial device (Required)
 - **GetPolydata**: requests a polydata file from the server. Returns a command response from the server with the success/fail message and if successful, the polydata.
-    - **FileName**: The filename of the polydata to send ** (Required)
+    - **FileName**: The filename of the polydata to send (Required)
 
 ### Ultrasound imaging parameter commands
 
@@ -209,6 +209,7 @@ Standard ultrasound keys (for example `DepthMm`, `FrequencyMhz`, `GainPercent`) 
 
 Basic API:
 ```c++
+// status predefined values: REXEC_COMMAND_SUCCESS, REXEC_COMMAND_FAIL, REXEC_COMMAND_PROCESSING
 int commandId = remoteExecLogic->ExecuteCommand(myConnectorNode, "StartRecording");
 int status = remoteExecLogic->GetCommandReply(commandId);
 ```

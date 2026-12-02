@@ -3,7 +3,7 @@ Simulates a fake tracking system with tools that have predetermined behavior. Th
 
 ## Device configuration settings
 
-  - **Type**: `FakeTracker`
+  - **Type**: `FakeTracker` (Required)
   - **AcquisitionRate**: (Optional, default: `30`)
   - **LocalTimeOffsetSec**: (Optional, default: `0`)
   - **ToolReferenceFrame**: (Optional, default: `Tracker`)

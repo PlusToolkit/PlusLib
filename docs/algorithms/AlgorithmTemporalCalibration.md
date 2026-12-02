@@ -11,7 +11,7 @@ the time reference (clock) of the various hardware devices are typically not syn
 and temporally synchronize data streams, Plus allows estimation and compensation of fixed time delays and can provide timestamp jitter
 filtering.
 
-# Time offset estimation
+## Time offset estimation
 
 Temporal calibration method in Plus assumes that timestamps on the received data items have a constant time offset compared to other clocks.
 
@@ -35,7 +35,7 @@ Notes:
 - The visual inspection of the aligned signals provides useful diagnostic information
   about the root cause of temporal misalignments, such as large occasional delays or varying acquisition rate.
 
-# Timestamp jitter filtering
+## Timestamp jitter filtering
 
 Timestamping on a personal computer with a non-real-time operating system is generally feasible with about
 1ms precision when using multimedia timers. However, due to the non-real-time nature of general-purpose operating
@@ -53,7 +53,7 @@ is larger than a predefined threshold.
 A line is fitted to the last N pairs of item indexes (independent variable) and unfiltered timestamps (measured variable)
 using simple linear regression. The filtered timestamp is the time corresponding to the frame index according to the fitted line.
 
-#### Configuration settings
+### Configuration settings
 
   - **vtkPlusTemporalCalibrationAlgo**
     - **ClipRectangleOrigin** and **ClipRectangleSize**: Define a region to take into account when line detection is performed on images. Optional attribute, if not specified then the whole image is used.
@@ -62,7 +62,7 @@ using simple linear regression. The filtered timestamp is the time corresponding
         - `TRUE` Image files are written to the output directory that show the lines along image intensity is sampled and the detected line.
     - **SetMaximumMovingLagSec**: Maximum time lag that will be considered by the algorithm, in seconds. (Optional, default: `0.5`)
 
-#### Example configuration file
+### Example configuration file
 
 ```xml
 <PlusConfiguration version="2.1">

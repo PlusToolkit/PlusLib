@@ -11,7 +11,7 @@
 
 ## Device configuration settings
 
-- **Type**: `UsSimulator`
+- **Type**: `UsSimulator` (Required)
 - **AcquisitionRate**: (Optional, default: `30`)
 - **LocalTimeOffsetSec**: (Optional, default: `0`)
 - **DataSources**: Exactly one `DataSource` child element is required (Required)

@@ -4,13 +4,13 @@ Inserts tracked frames into a volume
 
 ## Device configuration settings
 
-- **Type**: `VirtualVolumeReconstructor`
+- **Type**: `VirtualVolumeReconstructor` (Required)
 - **AcquisitionRate**: (Optional, default: `30`)
 - **LocalTimeOffsetSec**: (Optional, default: `0`)
-- **EnableReconstruction**: Flag that enables adding frames to the volume. If enabled then reconstruction is automatically started on connection.
-- **OutputVolFilename**: If specified, the reconstructed volume will be saved into this filename
-- **OutputVolDeviceName**: If specified, the reconstructed volume will be sent to the remote control client through OpenIGTLink, using this device name.
-- **ElementVolumeReconstruction**
+- **EnableReconstruction**: Flag that enables adding frames to the volume. If enabled then reconstruction is automatically started on connection. (Optional, default: `FALSE`)
+- **OutputVolFilename**: If specified, the reconstructed volume will be saved into this filename (Optional)
+- **OutputVolDeviceName**: If specified, the reconstructed volume will be sent to the remote control client through OpenIGTLink, using this device name. (Optional)
+- [**VolumeReconstruction**](../algorithms/AlgorithmVolumeReconstruction.md#configuration-settings)
 
 ## Example configuration files
 
@@ -115,6 +115,7 @@ PlusDeviceSet_Server_Sim_NwirePhantom.xml
   </CoordinateDefinitions>
 
 </PlusConfiguration>
+```
 PlusDeviceSet_OpenIGTLinkCommandsTest.xml
 
 ```xml

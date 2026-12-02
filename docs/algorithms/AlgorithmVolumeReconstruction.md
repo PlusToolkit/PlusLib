@@ -30,7 +30,7 @@ voxel that has not been assigned any intensity value in the distribution step.
     then do high-resolution live reconstruction. During live reconstruction the input frames do not have to be kept in memory, which allows
     reconstruction of higher-resolution volumes. This workflow is implemented in PlusRemote with a nice graphical user interface (available as a 3D Slicer module
     in the SlicerOpenIGTLink extension)
-    - Reduce the region of interest size (change `OutputExtent,` `OutputSpacing,` and `OutputOrigin`)
+    - Reduce the region of interest size (change `OutputExtent`, `OutputSpacing`, and `OutputOrigin`)
 - I got an error: Path not found from Image to Reference ... / Failed to get transform ... from transform repository
     - You have to specify the transform that is applied to each frame to insert them into the volume. It is typically a transform from the image coordinate system to a reference coordinate system (such as a reference sensor or the tracker). Usually the sequence files contain transforms between the tracker and the probe coordinate frame, which is not directly usable for the reconstruction, because the coordinate frame of the image and the probe is not the same. Therefore the configuration file should contain the image to probe transform (typically computed by free-hand probe calibration).
     - You can get the Path not found error if there is no transforms defined between the specified image and reference coordinate frames. Either the image or the reference coordinate frame name does not match the coordinate frame names described in the input sequence file. Or, no image to probe transform matrix is defined in the configuration file.
@@ -46,7 +46,7 @@ voxel that has not been assigned any intensity value in the distribution step.
 ## Configuration settings
 
   - **VolumeReconstruction**
-    - **ReferenceCoordinateFrame**: Defines the Reference coordinate system name. the volume will be reconstructed in this coordinate system.
+    - **ReferenceCoordinateFrame**: Defines the Reference coordinate system name: the volume will be reconstructed in this coordinate system.
     The volume axes are parallel to the Reference coordinate system axes and the volume origin position is defined in the Reference coordinate system.
     If not defined then the coordinate system name has to be specified by other means before starting a reconstruction. (Optional)
     - **ImageCoordinateFrame**: Defines the image coordinate system name: it corresponds to the 2D frame of the image data in the tracked frame.
@@ -54,7 +54,7 @@ voxel that has not been assigned any intensity value in the distribution step.
     - **OutputSpacing**: Output image resolution for each dimension of the reconstructed volume. Vector of 3 numbers, separated by spaces. (Required)
     - **OutputOrigin**: Is output image origin position vector for each dimension of the reconstructed volume. Vector of 3 numbers, separated by spaces.
     (Optional, default: `0 0 0`)
-    - **OutputExtent**: Defines the size of the reconstructed volume.  Vector of 6 numbers (Optional)
+    - **OutputExtent**: Defines the size of the reconstructed volume.  Vector of 6 numbers (x start, x end, y start, y end, z start, z end), separated by spaces. Usually the start values are 0, end values are the intended size - 1. (Optional)
     - **ClipRectangleOrigin**: Crop rectangle origin of the frame (in pixels). See more information in the [clipping](#clipping) section.
     (Optional, default: `0 0`)
     - **ClipRectangleSize**: Crop rectangle size of the frame (in pixels). If it is `0 0` then the whole frame will be captured. See more information in the [clipping](#clipping) section.

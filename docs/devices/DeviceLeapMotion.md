@@ -11,7 +11,7 @@
 
 ## Device configuration settings
 
-- **Type**: `LeapMotion`
+- **Type**: `LeapMotion` (Required)
 - **AcquisitionRate**: (Optional, default: `20`)
 - **LocalTimeOffsetSec**: (Optional, default: `0`)
 - **ToolReferenceFrame**: (Optional, default: `Tracker`)

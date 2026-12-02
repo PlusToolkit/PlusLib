@@ -18,20 +18,22 @@
 
 ## Device configuration settings
 
-  - **Type**: `3dConnexion`
+  - **Type**: `3dConnexion` (Required)
 
   - **AcquisitionRate**: (Optional, default: `125`)
   - **LocalTimeOffsetSec**: (Optional, default: `0`)
   - **ToolReferenceFrame**: (Optional, default: `Tracker`)
 
-  - **Mode**: Operation mode of the device. (  - `MOUSE` The transform is the current pose. If the mouse is released then the transforms reverts to identity.
-  - `JOYSTICK` The transform is changing while the mouse is translated or rotated. If the mouse is released then the transform kept unchanged.
+  - **Mode**: Operation mode of the device. (Optional, default: `JOYSTICK`)
 
-  - **TranslationScales**: Sensitivity and direction of the 3 translation axes. Higher values mean higher sensitivity. Negative values can be used for inverting axes.
-  - **RotationScales**: Sensitivity and direction of the 3 rotation axes. Higher values mean higher sensitivity. Negative values can be used for inverting axes.
+    - `MOUSE` The transform is the current pose. If the mouse is released then the transforms reverts to identity.
+    - `JOYSTICK` The transform is changing while the mouse is translated or rotated. If the mouse is released then the transform kept unchanged.
+
+  - **TranslationScales**: Sensitivity and direction of the 3 translation axes. Higher values mean higher sensitivity. Negative values can be used for inverting axes. (Optional, default: `0.001 0.001 0.001`)
+  - **RotationScales**: Sensitivity and direction of the 3 rotation axes. Higher values mean higher sensitivity. Negative values can be used for inverting axes. (Optional, default: `0.001 0.001 0.001`)
   - **DataSources**: Exactly one `DataSource` child element is required. (Required)
     - **DataSource**: (Required)
-      - **PortName**: = `(`SpaceNavigator`)` (Required)
+      - **PortName**: `SpaceNavigator` (Required)
       - **BufferSize**: (Optional, default: 150)
       - **AveragedItemsForFiltering**: (Optional, default: 20)
 

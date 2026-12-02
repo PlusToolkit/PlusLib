@@ -1,19 +1,18 @@
 # grabber for CameraLink camera
 
-## This device allow you to use a DAQ USB-FRM13-B grabber to capture and send images from a CameraLink camera.
+This device allow you to use a DAQ USB-FRM13-B grabber to capture and send images from a CameraLink camera.
 
 This device only works in Windows (2023-03-16).
 
-## You can found the license in:
+You can found the license in:
  "PlusLib/src/Utilities/DAQVideoSource/README.md"
 
 ## Device configuration settings
 
-  - **Type**: `DAQVideoSource`
+  - **Type**: `DAQVideoSource` (Required)
   - **DataSources**: Exactly one `DataSource` child element is required. (Required)
      - **DataSource**: (Required)
-      - **PortUsImageOrientation**: (Required)
-`
+       - **PortUsImageOrientation**: (Required)
 ## Example configuration file PlusDeviceSet_Server_DAQVideoSource.xml
 
 ```xml

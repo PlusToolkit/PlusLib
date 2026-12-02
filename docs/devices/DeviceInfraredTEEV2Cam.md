@@ -1,15 +1,15 @@
 # Infrared Thermal Expert EV2 camera
 
-## This device allow you to use a Infrared Thermal Expert EV2 Camera to capture and send infrared thermal images.
+This device allow you to use a Infrared Thermal Expert EV2 Camera to capture and send infrared thermal images.
 
 This device only works in Windows (2023-01-03).
 
-## You can found the license in:
+You can found the license in:
  "PlusLib/src/Utilities/InfraredTEEV2Camera/README.md"
 
 ## Device configuration settings
 
-- **Type**: `InfraredTEEV2Cam`
+- **Type**: `InfraredTEEV2Cam` (Required)
 - **DataSources**: Exactly one `DataSource` child element is required. (Required)
    - **DataSource**: (Required)
       - **PortUsImageOrientation**: (Required)

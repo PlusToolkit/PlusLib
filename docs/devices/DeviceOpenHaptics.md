@@ -18,8 +18,8 @@ The device will output three transforms: the tracking transform of the the stylu
 transmit forces to the device, an input channel with a single tool DataSource (with portname "Force") should be provided.  The force vector should be stored in the
 translation portion of the transformation matrix (RAS coordinates).
 
-- **Type**: `OpenHaptics`
-- **DeviceName**: Device Name. Name of device to connect to
+- **Type**: `OpenHaptics` (Required)
+- **DeviceName**: Device Name. Name of device to connect to (Required)
 - **AcquisitionRate**: (Optional, default: `20`)
 - **LocalTimeOffsetSec**: (Optional, default: `0`)
 - **ToolReferenceFrame**: (Optional, default: `Base`)
@@ -33,7 +33,7 @@ translation portion of the transformation matrix (RAS coordinates).
         - **AveragedItemsForFiltering**: (Optional, default: `20`)
 - **InputChannels**: An Input channel is required to send force data to the device (Required)
     - **InputChannel**: (Required)
-    - **Id** Identifier of an output channel of another device containing a tool with PortName=(`Force`) (Required)
+      - **Id** Identifier of an output channel of another device containing a tool with PortName=(`Force`) (Required)
 
 ## Example configuration file PlusDeviceSet_Server_OpenHaptics_WithForces.xml
 

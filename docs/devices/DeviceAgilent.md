@@ -10,18 +10,18 @@
 
 ## Device configuration settings
 
-  - **Type**: `AgilentScope`
+  - **Type**: `AgilentScope` (Required)
 
   - **AcquisitionRate**: (Optional, default: `50`)
   - **LocalTimeOffsetSec**: (Optional, default: `0`)
   - **ToolReferenceFrame**: (Optional, default: `Tracker`)
-  - **SampleFrequencyHz**: The frequency to collect samples.
-  - **DelayTimeSec**: The time to delay before processing data
+  - **SampleFrequencyHz**: The frequency to collect samples. (Optional, default: `420000000`)
+  - **DelayTimeSec**: The time to delay before processing data (Optional, default: `0.000002`)
   - **SampleCountPerAcquisition**: (Optional, default: `11350`)
   - **FullScale**: (Optional, default: `1.0`)
   - **Offset**: (Optional, default: `0.0`)
   - **Coupling**: (Optional, default: `3`)
-  - **SpeedOfSound**: Used for processing peak distance
+  - **SpeedOfSound**: Used for processing peak distance (m/s) (Optional, default: `1480`)
   - **Bandwidth**: (Optional, default: `0`)
   - **TrigCoupling**: (Optional, default: `0`)
   - **Slope**: (Optional, default: `0`)
@@ -32,26 +32,26 @@
 
       - **DataSource**: (Required)
           - **Type**: `Video` (Required)
-          - **Id**: Must be `1DSignal` to collect the raw data signal
+          - **Id**: Must be `1DSignal` to collect the raw data signal (Required)
           - **BufferSize**: (Optional, default: `150`)
           - **AveragedItemsForFiltering**: (Optional, default: `20`)
 
       - **DataSource**: (Required)
           - **Type**: `Tool` (Required)
-          - **Id**: Must be `FirstPeak` to collect the first peak transform
+          - **Id**: Must be `FirstPeak` to collect the first peak transform (Required)
           - **BufferSize**: (Optional, default: `150`)
           - **AveragedItemsForFiltering**: (Optional, default: `20`)
 
     - **DataSource**: (Required)
-        - **Type**: `Tool`
-            - **Id**: Must be `SecondPeak` to collect the second peak transform
-            - **BufferSize**: (Optional, default: `150`)
-            - **AveragedItemsForFiltering**: (Optional, default: `20`)
+        - **Type**: `Tool` (Required)
+        - **Id**: Must be `SecondPeak` to collect the second peak transform (Required)
+        - **BufferSize**: (Optional, default: `150`)
+        - **AveragedItemsForFiltering**: (Optional, default: `20`)
     - **DataSource**: (Required)
-        - **Type**: = `Tool` (Required)
-            - **Id**: Must be `ThirdPeak` to collect the third peak transform
-            - **BufferSize**: (Optional, default: `150`)
-            - **AveragedItemsForFiltering**: (Optional, default: `20`)
+        - **Type**: `Tool` (Required)
+        - **Id**: Must be `ThirdPeak` to collect the third peak transform (Required)
+        - **BufferSize**: (Optional, default: `150`)
+        - **AveragedItemsForFiltering**: (Optional, default: `20`)
 
 ## Example configuration file PlusDeviceSet_Server_Agilent.xml
 

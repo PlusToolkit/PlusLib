@@ -1,15 +1,15 @@
 # PCO Ultraviolet camera
 
-## This device allow you to use a PCO Ultraviolet Camera to capture and send ultraviolet images.
+This device allow you to use a PCO Ultraviolet Camera to capture and send ultraviolet images.
 
 This device only works in Windows (2023-01-19).
 
-## You can found the license in:
+You can found the license in:
 <https://github.com/PlusToolkit/PlusLib/tree/master/src/Utilities/UltravioletPCOUVCamera>
 
 ## Device configuration settings
 
-- **Type**: `UltravioletPCOUVCam`
+- **Type**: `UltravioletPCOUVCam` (Required)
 - **DataSources**: Exactly one `DataSource` child element is required. (Required)
     - **DataSource**: (Required)
         - **PortUsImageOrientation**: (Required)

@@ -4,6 +4,6 @@ This is an experimental device to allow sending the content of one of the input 
 
 ## Device configuration settings
 
-- **Type**: `VirtualSwitcher`
+- **Type**: `VirtualSwitcher` (Required)
 - **AcquisitionRate**: (Optional, default: `50`)
 - **LocalTimeOffsetSec**: (Optional, default: `0`)

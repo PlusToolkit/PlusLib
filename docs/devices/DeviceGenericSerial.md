@@ -24,7 +24,7 @@ for reponse that is terminated by the same newline string.
 
 ## Device configuration settings
 
-  - **Type**: `GenericSerial`
+  - **Type**: `GenericSerial` (Required)
   - **AcquisitionRate**: Defines how frequently Plus should read data sent by the serial device (Optional, default: `10`)
   - **SerialPort**: Used COM port number for serial communication (ComPort: 1 => Port name: `COM1`). (Required)
   - **BaudRate**: Baud rate for serial communication. (Optional, default: `9600`)
@@ -82,7 +82,8 @@ for reponse that is terminated by the same newline string.
 
 ## Example script for sending command from 3D Slicer
 
-```c++
+```python
+
 connectorNode = slicer.vtkMRMLIGTLConnectorNode()
 connectorNode.SetTypeClient('127.0.0.1', 18944)
 slicer.mrmlScene.AddNode(connectorNode)

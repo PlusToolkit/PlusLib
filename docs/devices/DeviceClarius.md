@@ -4,7 +4,7 @@
 
 PLUS supports two different interfaces to Clarius probes. This documentation is for the CAST API based PLUS device. Using this approach, a phone/tablet is connected to the probe, and the PC running PLUS retrieves images indirectly via this phone/tablet.
 
-In contrast, the (relatively newer) Clarius support uses the Clarius OEM API which connects directly with the probe using the Bluetooth Low Energy (BLE) and Wi-Fi interfaces of the PC running PLUS. This device also exposes US controls for the Clarius, and real-time battery / button state streaming accessible as MRML node attributes on the Image node in 3D Slicer. The primary limitation of this interface is that for now it's only available on Windows. If possible, we recommend using this device. Documentation for the OEM API based PLUS device is available at `DeviceClariusOEM`
+In contrast, the (relatively newer) Clarius support uses the Clarius OEM API which connects directly with the probe using the Bluetooth Low Energy (BLE) and Wi-Fi interfaces of the PC running PLUS. This device also exposes US controls for the Clarius, and real-time battery / button state streaming accessible as MRML node attributes on the Image node in 3D Slicer. The primary limitation of this interface is that for now it's only available on Windows. If possible, we recommend using this device. Documentation for the OEM API based PLUS device is available at [Clarius ultrasound systems (OEM API)](DeviceClariusOEM.md)
 
 ## Supported hardware devices
 
@@ -27,7 +27,7 @@ In contrast, the (relatively newer) Clarius support uses the Clarius OEM API whi
 ## Device configuration settings
 
 - **Device** element attributes:
-  - **Type**: `Clarius`
+  - **Type**: `Clarius` (Required)
   - **IpAddress**: IP address of probe on connected network. (Required)
   - **TcpPort**: Clarius CAST TCP port. (Required)
   - **FrameWidth**: Desired frame width. If the frame size is not supported the default will be used. (Optional, default: 640)
@@ -37,7 +37,7 @@ In contrast, the (relatively newer) Clarius support uses the Clarius OEM API whi
   - **WriteImagesToDisk**: Save received images to disk (`TRUE`/`FALSE`). (Optional, default: (`FALSE`))
   - **DataSources**: Multiple `DataSource` child elements are allowed, one for each data type (`PortName` indicates the data type). (Required)
     - **DataSource**: (Required)
-      - **DataSourceType**: Should be `Video` for images or `Tool` for IMU data. (Required)
+      - **Type**: Should be `Video` for images or `Tool` for IMU data. (Required)
       - **PortName**: One of the supported data kinds below. (Required)
         - `B` B-mode image data
         - `Rf` RF data

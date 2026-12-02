@@ -17,7 +17,7 @@ Please build PLUS BlackMagic support against the following DeckLink SDK versions
 ## Building the BlackMagic DeckLink PLUS support
 
 ## Device configuration settings
-  - **Type**: `BlackMagic`
+  - **Type**: `BlackMagic` (Required)
   - **ToolReferenceFrame**: (Optional, default: `Tracker`)
   - **DataSources**: (Required)
     - **DataSource**: (Required)

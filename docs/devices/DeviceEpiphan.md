@@ -3,7 +3,7 @@
 ## Supported hardware devices
 
 - Recommended model for VGA and DVI capture: [DVI2USB 3.0](<http://www.epiphan.com/products/dvi2usb-3-0/>). The basic VGA2USB model is not suitable for most applications, because it provides interlaced output at a very low frame rate.
-- This device is not compatible with Epiphan AV.io frame grabbers. If using one of these devices, use the `DeviceMicrosoftMediaFoundation` or `DeviceOpenCVVideo` imaging devices to connect to the frame grabber.
+- This device is not compatible with Epiphan AV.io frame grabbers. If using one of these devices, use the [Microsoft Media Foundation compatible imaging device](DeviceMicrosoftMediaFoundation.md) or [Any OpenCV compatible capture device](DeviceOpenCVVideo.md) imaging devices to connect to the frame grabber.
 
 - Link to manufacturer's website: <http://www.epiphan.com/>.
 
@@ -25,19 +25,19 @@ Need to install the drivers and software from [VGA2USB-LR download](http://www.e
 
   - **Type**: `Epiphan` (Required)
   - **AcquisitionRate**: (Optional, default: `30`)
-  - **SerialNumber**: it is an optional parameter to set the `ID` of the preferred a frame grabber device
-  - **ClipRectangleOrigin**: and **ClipRectangleSize** define a screen region to capture information from, the clip rectangle width has to be typically a mulitple of 4
-  - **GrabberLocation**: it is used to choose a specific epiphan device
-  - **RotationMode**: it is used to configure the rotation parameter of the captured images. Options are None, `Left90`, `Right90`, `180`
-  - **ScaleMode**: it is used to configure the scaling parameter of the captured images. Options are `NearestNeighbor`, `WeightedAverage`, `FastBilinear`, `Bilinear`, `Bicubic`, `Experimental`, `Point`, `Area`, `BicubLin`, `Sinc`, `Lanczos`, `Spline`, `Hardware`
+  - **SerialNumber**: it is an optional parameter to set the `ID` of the preferred a frame grabber device (if multiple devices are connected). SerialNumber is kept for backward compatibility only. Serial number or other address should be specified in the GrabberLocation attribute.
+  - **ClipRectangleOrigin** and **ClipRectangleSize**: define a screen region to capture information from, the clip rectangle width has to be typically a mulitple of 4 (e.g., `ClipRectangleOrigin="20 40" ClipRectangleSize="512 512"`). If `ClipRectangleSize="0 0"` then the values are ignored and the whole frame is captured. (Optional, default: `0 0`)
+  - **GrabberLocation**: it is used to choose a specific epiphan device (in the format local:[SERIAL], net:[ADDRESS[:PORT]], sn:SERIAL, id:INDEX). If nothing is specified then the auto-detection is attempted. (Optional, default: `NULL`)
+  - **RotationMode**: it is used to configure the rotation parameter of the captured images. Options are None, `Left90`, `Right90`, `180` (Optional)
+  - **ScaleMode**: it is used to configure the scaling parameter of the captured images. Options are `NearestNeighbor`, `WeightedAverage`, `FastBilinear`, `Bilinear`, `Bicubic`, `Experimental`, `Point`, `Area`, `BicubLin`, `Sinc`, `Lanczos`, `Spline`, `Hardware` (Optional)
   - **DataSources**: Exactly one `DataSource` child element is required. (Required)
      - **DataSource**: (Required)
-      - **PortUsImageOrientation**: (Required)
-      - **ImageType**. Color image acquisition is supported by setting the imaging device's common attribute `RGB_COLOR` as shown in the Epiphan Color Video Capture example. (Optional, default: `BRIGHTNESS`)
-      - **BufferSize**: (Optional, default: `150`)
-      - **AveragedItemsForFiltering**: (Optional, default: `20`)
-      - **ClipRectangleOrigin**: Software clipping, applied on top of the hardware clipping region. (Optional, default: `0 0 0`)
-      - **ClipRectangleSize**: Software clipping, applied on top of the hardware clipping region. (Optional, default: `0 0 0`)
+       - **PortUsImageOrientation**: (Required)
+       - **ImageType**: Color image acquisition is supported by setting the imaging device's common attribute `ImageType="RGB_COLOR"` as shown in the Epiphan Color Video Capture example. (Optional, default: `BRIGHTNESS`)
+       - **BufferSize**: (Optional, default: `150`)
+       - **AveragedItemsForFiltering**: (Optional, default: `20`)
+       - **ClipRectangleOrigin**: Software clipping, applied on top of the hardware clipping region. (Optional, default: `0 0 0`)
+       - **ClipRectangleSize**: Software clipping, applied on top of the hardware clipping region. (Optional, default: `0 0 0`)
 
 ## Example configuration file PlusDeviceSet_Server_EpiphanVideoCapture.xml
 

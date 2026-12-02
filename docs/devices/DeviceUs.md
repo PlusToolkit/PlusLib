@@ -15,4 +15,4 @@
 - **Device**
   - **InputChannels**
       - **InputChannel**
-          - **Id**: Identifier of the an OutputChannel of another device
+          - **Id**: Identifier of the an OutputChannel of another device (Required)

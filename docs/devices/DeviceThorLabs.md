@@ -22,10 +22,10 @@ The first row of the image contains wavelength values in nm. The second row of t
 
 ## Device configuration settings
 
-- **Type**: `ThorLabsVideo`
+- **Type**: `ThorLabsVideo` (Required)
 - **AcquisitionRate**: (Optional, default: `30`)
 - **LocalTimeOffsetSec**: (Optional, default: `0`)
-- **IntegrationTimeSec**: Sensor integration time. Longer time makes the sensor more sensitive and reduces the measurement noise, at the cost of increased acquisition time and higher chance of saturation at higher intensities.
+- **IntegrationTimeSec**: Sensor integration time. Longer time makes the sensor more sensitive and reduces the measurement noise, at the cost of increased acquisition time and higher chance of saturation at higher intensities. (Optional, default: `0.05`)
 - **DataSources**: Exactly one `DataSource` child element is required (Required)
     - **DataSource**: (Required)
         - **BufferSize**: (Optional, default: `150`)

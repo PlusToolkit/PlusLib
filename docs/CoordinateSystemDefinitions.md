@@ -54,7 +54,9 @@ This separate documentation may be missing, incomplete, or incorrect. The transf
 are inherently correct and fully specify the transformation. Using a simple string as transformation name is also beneficial when the
 transformations are saved into file or transmitted to another system.
 
-## - \subpage CommonCoordinateSystems
+## Examples
+
+- [Definition of commonly used coordinate systems](CommonCoordinateSystems.md)
 - `ApplicationfCalCoordinateSystemDefinitions`
 
 ## Configuration settings

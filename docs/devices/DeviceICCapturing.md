@@ -14,15 +14,15 @@ Supported model: DFG/USB2pro analog frame grabbers with USB interface
 
 ## Device configuration settings
 
-- **Type**: `ICCapturing`
+- **Type**: `ICCapturing` (Required)
 - **AcquisitionRate**: (Optional, default: `125`)
 - **LocalTimeOffsetSec**: (Optional, default: `0`)
-- **DeviceName**: Requested device name
-- **VideoNorm**: Requested video norm
-- **VideoFormat**: Requested video format string
-- **FrameSize**: Requested size of the video frame.
-- **InputChannel**: Name of the IC capturing device input channel
-- **ICBufferSize**: Number of frames the IC capturing device should store in a temporary buffer.
+- **DeviceName**: Requested device name (e.g. `DFG/USB2-lt`). (Required)
+- **VideoNorm**: Requested video norm (e.g. `PAL_B` or `NTSC_M`) (Required)
+- **VideoFormat**: Requested video format string (for example `Y800`  is an 8 bit monochrome video format). For backward compatibility (will be removed in the future) also the frame size may be defined in this attribute (for example `Y800 (640x480)`). (Required)
+- **FrameSize**: Requested size of the video frame. (Optional, default: `640 480`)
+- **InputChannel**: Name of the IC capturing device input channel (e.g. `01 Video: SVideo`). (Required)
+- **ICBufferSize**: Number of frames the IC capturing device should store in a temporary buffer. (Optional, default: `50`)
 - **DataSources**: Exactly one `DataSource` child element is required (Required)
     - **DataSource**: (Required)
         - **PortUsImageOrientation**: (Required)

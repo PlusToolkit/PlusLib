@@ -4,9 +4,9 @@ Plus log files are created automatically during the execution of any Plus applic
 the output directory (MMDDYY_HHMMSS_PlusLog.txt).
 If you encounter any problem running an application open the log file and look for ERROR or WARNING messages.
 
-The directory where log files are saved is specified in the OutputDirectory attribute in the `FileApplicationConfiguration`.
+The directory where log files are saved is specified in the OutputDirectory attribute in the [application configuration file](FileApplicationConfiguration.md).
 If a relative path is specified in the OutputDirectory attribute then it is interpreted as relative to the location of
-the `FileApplicationConfiguration` .
+the [application configuration file](FileApplicationConfiguration.md).
 
 ## Viewing log files
 

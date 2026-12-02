@@ -14,7 +14,7 @@ Civco brachy steppers
 
 ## Device configuration settings
 
-  - **Type**: `Brachy`
+  - **Type**: `Brachy` (Required)
   - **AcquisitionRate**: (Optional, default: `20`) 
   - **LocalTimeOffsetSec**: (Optional, default: `0`)
   - **ToolReferenceFrame**: (Optional, default: `Tracker`)
@@ -37,7 +37,7 @@ Civco brachy steppers
     - **TemplateTranslationAxisOrientation**: VECTOR `[Tx, Ty, 1]`. (Optional, default: `0 0 1`)
     - **ProbeRotationAxisOrientation**: VECTOR `[Trx, Try, 1]`. (Optional, default: `0 0 1`)
     - **ProbeRotationEncoderScale**: SCALAR (Optional, default: `1`)
-    - **DataSources**: One `DataSource` child element for each tool. (Required)
+  - **DataSources**: One `DataSource` child element for each tool. (Required)
         - **DataSource**: (Required)
             - **PortName**: (Required)
                 - `0` ProbeHomeToProbe transform

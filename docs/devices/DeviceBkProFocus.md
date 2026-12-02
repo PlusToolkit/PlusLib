@@ -34,11 +34,11 @@
 
   - **IniFileName**. INI file name. Is the name of the BK ini file that stores connection and acquisition settings.
   If a relative path is specified then it is relative to the device set configuration directory.
-  See an example `inifile` "INI file" below. ** (Required)
+  See an example [INI file](#example-bk-ini-file-inifileini) below. (Required)
 
-  - **ContinuousStreamingEnabled**: Uses continuous image streaming for significantly faster image transfer.
-  - TRUE: Use fast image transfer useing GRAB_FRAME command. This feature may require additional license from BK and locking image size on the BK scanner (see in `BkProFocusInstallation` section).
-  - FALSE: Request transfer of each frame. The responsiveness of the BK scanner software may be impacted if images are acquired continuously at a frame rate higher than a few frames per second.
+  - **ContinuousStreamingEnabled**: Uses continuous image streaming for significantly faster image transfer. (Optional, default: `FALSE`)
+    - TRUE: Use fast image transfer useing GRAB_FRAME command. This feature may require additional license from BK and locking image size on the BK scanner (see in [Installation](#installation) section).
+    - FALSE: Request transfer of each frame. The responsiveness of the BK scanner software may be impacted if images are acquired continuously at a frame rate higher than a few frames per second.
 
   - **DataSources**: Exactly one `DataSource` child element is required. (Required)
     - **DataSource**: (Required)
@@ -51,15 +51,16 @@
 
 ### RF acquisition through the CameraLink interface
 
-  - **DeviceType**: Must be `BkProFocus`. (Required)
-  - **DeviceAcquisitionRate**: (`AcquisitionRate`) (Optional, default: 125)
+  - **Type**: `BkProFocus` (Required)
+  - **AcquisitionRate**: (Optional, default: `125`)
   - **LocalTimeOffsetSec**: (Optional, default: 0)
 
-  - **IniFileName**: INI file name of the BK ini file that stores connection and acquisition settings. If a relative path is specified then it is relative to the device set configuration directory. See an example [`INI file`](#example-ini-file) below.
-  - **ImagingMode**: Set what kind of images are sent to the video source. The default is RF mode, when the raw RF data is recorded. Applications (  - `BMode`
-  - `RfMode` Acquire RF mode data. For previewing B-mode images during acquisition, add an `AlgorithmRfProcessing` (`RfProcessing`) child element to the `OutputChannel.`
+  - **IniFileName**: INI file name of the BK ini file that stores connection and acquisition settings. If a relative path is specified then it is relative to the device set configuration directory. See an example [INI file](#example-bk-ini-file-inifileini) below. (Required)
+  - **ImagingMode**: Set what kind of images are sent to the video source. The default is RF mode, when the raw RF data is recorded. Applications (e.g., fCal) may still be able to show a B-mode image for monitoring the acquisition by performing the brightness conversion and scan conversion internally. Other imaging modes are not yet supported. (Optional, default: `RfMode`)
+    - `BMode`
+    - `RfMode` Acquire RF mode data. For previewing B-mode images during acquisition, add an [RfProcessing](../algorithms/AlgorithmRfProcessing.md) child element to the `OutputChannel`.
 
-  - **SubscribeScanPlane**: Enable support for dynamic scan plane switching on 8848 probes
+  - **SubscribeScanPlane**: Enable support for dynamic scan plane switching on 8848 probes ( `TRUE` or `FALSE`). (Optional, default: `FALSE`)
   - **DataSources**:
     - **DataSource**: There must be one child element. (Required)
       - **PortUsImageOrientation**: (Required)

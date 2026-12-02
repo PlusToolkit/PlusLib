@@ -5,7 +5,7 @@ Filter parameters are read from the ImageProcessingOperations element of the con
 
 ## Device configuration settings
 
-- **Type**: `ImageProcessor`
+- **Type**: `ImageProcessor` (Required)
     - **Processor**
         - **Type**: `vtkPlusTransverseProcessEnhancer`
         - **NumberOfScanlines**: (Required)
@@ -26,17 +26,17 @@ Filter parameters are read from the ImageProcessingOperations element of the con
             - **GaussianSmoothing**
                 - **GaussianStdDev**: (Optional, default: `3.0`)
                 - **GaussianKernelSize**: (Optional, default: `5.0`)
-        - **Thresholding**
+          - **Thresholding**
             - **ThresholdOutValue**: (Optional, default: `0.0`)
             - **LowerThreshold**: (Optional, default: `30.0`)
             - **UpperThreshold**: (Optional, default: `255.0`)
-        - **IslandRemoval**
+          - **IslandRemoval**
             - **IslandAreaThreshold**: (Optional, default: `700`)
-        - **Erosion**
+          - **Erosion**
             - **ErosionKernelSize**: (Optional, default: `5 5`)
-        - **Dilation**
+          - **Dilation**
             - **DilationKernelSize**: (Optional, default: `10 5`)
-        - **vtkPlusUsSimulatorAlgo**
+          - **vtkPlusUsSimulatorAlgo**
             - **NumberOfScanlines**: (Required)
             - **NumberOfSamplesPerScanline**: (Required)
 

@@ -24,39 +24,40 @@ To support medSAFE models Plus have to be built with PLUS_USE_Ascension3DGm conf
 
 ## Device configuration settings
 
-  - **Type**: `Ascension3DG`
+  - **Type**: `Ascension3DG` (Required)
 
   - **AcquisitionRate**: (Optional, default: `50`)
   - **LocalTimeOffsetSec**: (Optional, default: `0`)
   - **ToolReferenceFrame**: (Optional, default: `Tracker`)
 
 
-  - **FilterAcWideNotch**: AC wide notch filter status flag.
-  - **FilterAcNarrowNotch**: AC narrow notch filter status flag.
-  - **FilterDcAdaptive**: DC adaptive filter parameter
-  - **FilterLargeChange**: Large change filter status flag.
-  - **FilterAlpha**: Alpha filter status flag.
-  - **Hemisphere**: Defines in which hemisphere, centered about the transmitter, the sensors are located. (   - `FRONT` The FRONT is the forward hemisphere in front of the transmitter. The front of the transmitter is the side with the Ascension logo molded into the case. It is the side opposite the side with the 2 positioning holes. This is the default.
-   - `BACK` The BACK is the opposite hemisphere to the FRONT hemisphere.
-   - `TOP` The TOP hemisphere is the upper hemisphere. When the transmitter is sitting on a flat surface with the locating holes on the surface the TOP hemisphere is above the transmitter.
-   - `BOTTOM` The BOTTOM hemisphere is the opposite hemisphere to the TOP hemisphere.
-   - `LEFT` The LEFT hemisphere is the hemisphere to the left of the observer when looking at the transmitter from the back.
-   - `RIGHT` The RIGHT hemisphere is the opposite hemisphere to the LEFT hemisphere. The LEFT hemisphere is on the left side of the observer when looking at the transmitter from the back.
+  - **FilterAcWideNotch**: AC wide notch filter status flag. (Optional, default: `0`)
+  - **FilterAcNarrowNotch**: AC narrow notch filter status flag. (Optional, default: `0`)
+  - **FilterDcAdaptive**: DC adaptive filter parameter (0.0 for no filtering, 1.0 for maximum filtering). (Optional, default: `0`)
+  - **FilterLargeChange**: Large change filter status flag. (Optional, default: `0`)
+  - **FilterAlpha**: Alpha filter status flag. (Optional, default: `0`)
+  - **Hemisphere**: Defines in which hemisphere, centered about the transmitter, the sensors are located. (Optional, default: `FRONT`)
+    - `FRONT` The FRONT is the forward hemisphere in front of the transmitter. The front of the transmitter is the side with the Ascension logo molded into the case. It is the side opposite the side with the 2 positioning holes. This is the default.
+    - `BACK` The BACK is the opposite hemisphere to the FRONT hemisphere.
+    - `TOP` The TOP hemisphere is the upper hemisphere. When the transmitter is sitting on a flat surface with the locating holes on the surface the TOP hemisphere is above the transmitter.
+    - `BOTTOM` The BOTTOM hemisphere is the opposite hemisphere to the TOP hemisphere.
+    - `LEFT` The LEFT hemisphere is the hemisphere to the left of the observer when looking at the transmitter from the back.
+    - `RIGHT` The RIGHT hemisphere is the opposite hemisphere to the LEFT hemisphere. The LEFT hemisphere is on the left side of the observer when looking at the transmitter from the back.
   - **DataSources**: One `DataSource` child element for each tool. (Required)
      - **DataSource**: (Required)
-      - **Type**: = ` (`Tool`)` (Required)
+       - **Type**: `Tool` (Required)
 
-      - **PortName**: Identifies the connector
-      - **QualityErrorSlope**: The slope should have a value between -127 and +127.
-      - **QualityErrorOffset**: default: The offset should have a value between -127 and +127. (Optional, default: 0)
-      - **QualityErrorSensitivity**: The sensitivity should have a value between 0 and 127 (Optional, default: 2)
-      - **QualityFilterAlpha**: The alpha should have a value between 0 and 127. (Optional, default: 12)
-      - **BufferSize**: (Optional, default: 150)
-      - **AveragedItemsForFiltering**: (Optional, default: 20)
+       - **PortName**: Identifies the connector (0, 1, 2, or 3) or a virtual tool that contains the quality values ( `quality1` for tool ports 0, 1, and 2; `quality2` for tool port 3, 4, 5; `quality3` for tool port 6, 7). (Required)
+       - **QualityErrorSlope**: The slope should have a value between -127 and +127. (Optional, default: `0`)
+       - **QualityErrorOffset**: default: The offset should have a value between -127 and +127. (Optional, default: 0)
+       - **QualityErrorSensitivity**: The sensitivity should have a value between 0 and 127 (Optional, default: 2)
+       - **QualityFilterAlpha**: The alpha should have a value between 0 and 127. (Optional, default: 12)
+       - **BufferSize**: (Optional, default: 150)
+       - **AveragedItemsForFiltering**: (Optional, default: 20)
 
 ## Quality values
 
-The tool ports `quality1,` `quality2,` and `quality3`  provide the quality values for all the tools.
+The tool ports `quality1`, `quality2`, and `quality3`  provide the quality values for all the tools.
 
 The quality numbers are stored in the translation component of the transformation matrix. If a value is not available then it is set to -1.
 - `quality1:` quality values for sensor port 0-2.

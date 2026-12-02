@@ -45,7 +45,7 @@ commit <tracker_SN> 1 <size>   i.e.   commit * 1 2408603
 
 ## Creating a passive marker geometry
   - Included in the PLUS build bin directory is an executable called AtracsysMarkerCreator. It can be used to create .ini files describing the passive geometry of any IR reflective marker pattern (i.e. reflective spheres, infrared markers compatible with Atracsys trackers, circular reflective tape, etc).
-  -To use the executable, you must provide at least the --marker-name, --description, and --geometryId arguments. geometryId must be unique among the markers you wish to track in a single PLUS config file. We recomment choosing unique numbers for every tool to prevent geometryId conflicts.
+  - To use the executable, you must provide at least the --marker-name, --description, and --geometryId arguments. geometryId must be unique among the markers you wish to track in a single PLUS config file. We recomment choosing unique numbers for every tool to prevent geometryId conflicts.
 
   Options are:
 ```
@@ -82,7 +82,7 @@ commit <tracker_SN> 1 <size>   i.e.   commit * 1 2408603
   - Try increasing the MaxMeanRegistrationErrorMm, if there's more than this amount of error in matching the geometry to its corresponding reference file then transform containing this tool won't be sent over OpenIGTLink (this is to prevent transmission of inaccurate tracking information).
 
 ## Device configuration settings
-  - **Type**: `AtracsysTracker`
+  - **Type**: `AtracsysTracker` (Required)
   - **MaxMissingFiducials**: Max number of missing fiducials to still track a marker with. (Optional, default: `1`)
   - **MaxMeanRegistrationErrorMm**: Maximum error in fitting marker geometry to visible fiducials to consider a marker tracked. (Optional, default: `2.0`)
   - **ActiveMarkerPairingTimeSec**: Time tracker waits for active markers to pair before beginning tracking. (Optional, default: `0`)
@@ -91,11 +91,11 @@ commit <tracker_SN> 1 <size>   i.e.   commit * 1 2408603
   - **ToolReferenceFrame**: (Optional, default: `Tracker`)
   - **DataSources**: (Required)
     - **DataSource**: (Required)
-    - **TrackingType**: The type of marker this is.
+      - **TrackingType**: The type of marker this is. (Required)
         - `ACTIVE`
         - `PASSIVE`
-    - **GeometryFile**: If this is a PASSIVE marker, provide the GeometryFile attribute with the path to the markers geometry file (.ini).
-    - **GeometryId**: If the marker is an ACTIVE marker, provide the Atracsys assigned Id of the marker.
+      - **GeometryFile**: If this is a PASSIVE marker, provide the GeometryFile attribute with the path to the markers geometry file (.ini). (Required)
+      - **GeometryId**: If the marker is an ACTIVE marker, provide the Atracsys assigned Id of the marker. (Required)
 
 ## Config File
 
