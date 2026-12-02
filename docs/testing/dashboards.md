@@ -13,20 +13,16 @@ CDash provides web-based dashboards showing:
 
 ## PlusLib Dashboard
 
-**URL**: [http://perkdata.cs.queensu.ca/CDash/index.php?project=PlusLib](http://perkdata.cs.queensu.ca/CDash/index.php?project=PlusLib)
+**URL**: [https://open.cdash.org/index.php?project=PlusLib](https://open.cdash.org/index.php?project=PlusLib)
 
 ### Build Tracks
 
 **Nightly**
 - Automated builds every night
-- Full test suite execution
-- Code coverage analysis (Linux)
-- Memory checking (Windows)
 
 **Continuous**
 - Triggered by commits
 - Quick feedback on changes
-- Essential tests only
 
 **Experimental**
 - Developer submissions
@@ -35,7 +31,7 @@ CDash provides web-based dashboards showing:
 
 ## PlusApp Dashboard
 
-**URL**: [http://perkdata.cs.queensu.ca/CDash/index.php?project=PlusApp](http://perkdata.cs.queensu.ca/CDash/index.php?project=PlusApp)
+**URL**: [https://open.cdash.org/index.php?project=PlusApp](https://open.cdash.org/index.php?project=PlusApp)
 
 Shows build and test status for Plus applications.
 
@@ -71,8 +67,8 @@ Code coverage shows which lines of code are executed by tests:
 
 ```
 Coverage Summary:
-  Lines Tested:   12,456 of 15,234 (81.8%)
-  Functions:      1,234 of 1,456 (84.7%)
+  Lines Tested:   <tested> of <total> (<percent>)
+  Functions:      <tested> of <total> (<percent>)
 ```
 
 **Color coding:**
@@ -107,11 +103,9 @@ cd PlusLib-bin
 ```
 
 These scripts:
-1. Update code from repository
-2. Configure build
-3. Build all targets
-4. Run all tests
-5. Submit results to CDash
+1. Build all targets
+2. Run all tests
+3. Submit results to CDash
 
 ### Manual Submission
 
@@ -144,12 +138,7 @@ Linux-Ubuntu2004-gcc9-Debug
 macOS-Catalina-Clang-Release
 ```
 
-Configure in `CTestConfig.cmake`:
-
-```cmake
-set(CTEST_BUILD_NAME 
-  "${CMAKE_SYSTEM_NAME}-${COMPILER}-${CMAKE_BUILD_TYPE}")
-```
+Configure by the `BUILDNAME` CMake variable.
 
 ## Monitoring Dashboard
 
@@ -207,9 +196,7 @@ Subscribe to RSS feeds for:
 ### Windows Builds
 
 **Tested Platforms:**
-- Windows 10 x64
-- Windows 11 x64
-- Visual Studio 2019, 2022
+- Windows x64 and Win32 (GitHub Actions `windows-latest`)
 
 **Common Issues:**
 - Path length limitations
@@ -218,21 +205,12 @@ Subscribe to RSS feeds for:
 
 ### Linux Builds
 
-**Tested Distributions:**
-- Ubuntu 20.04 LTS
-- Ubuntu 22.04 LTS
-- Debian 11
-
 **Common Issues:**
 - Missing development packages
 - Qt version conflicts
 - OpenGL driver issues
 
 ### macOS Builds
-
-**Tested Versions:**
-- macOS 11 (Big Sur)
-- macOS 12 (Monterey)
 
 **Common Issues:**
 - Xcode version compatibility
@@ -254,7 +232,7 @@ Subscribe to RSS feeds for:
 ctest -D ExperimentalSubmit --debug
 
 # Check CDash connection
-curl http://perkdata.cs.queensu.ca/CDash/submit.php
+curl https://open.cdash.org/submit.php?project=PlusLib
 ```
 
 ### Tests Timeout
@@ -280,7 +258,7 @@ set_tests_properties(MyTest PROPERTIES TIMEOUT 300)
 **Solutions:**
 ```bash
 # Linux: enable coverage
-cmake -DCMAKE_BUILD_TYPE=Debug -DBUILD_TESTING=ON -DCOVERAGE=ON ..
+cmake -DCMAKE_BUILD_TYPE=Debug -DBUILD_TESTING=ON -DCMAKE_CXX_FLAGS=--coverage ..
 
 # Build and test
 make -j4

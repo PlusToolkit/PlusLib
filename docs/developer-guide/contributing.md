@@ -112,8 +112,8 @@ Then create a pull request on GitHub:
 
 After your pull request is merged, monitor the dashboard:
 
-- [PlusLib Dashboard](http://perkdata.cs.queensu.ca/CDash/index.php?project=PlusLib)
-- [PlusApp Dashboard](http://perkdata.cs.queensu.ca/CDash/index.php?project=PlusApp)
+- [PlusLib Dashboard](https://open.cdash.org/index.php?project=PlusLib)
+- [PlusApp Dashboard](https://open.cdash.org/index.php?project=PlusApp)
 
 Check about 30 minutes after your commit to ensure all automatic builds still pass.
 

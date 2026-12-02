@@ -7,8 +7,9 @@ PlusLib uses CMake "superbuild" method for building. All required libraries and 
 ### Windows
 
 - **Visual Studio 2019 or newer** (Community, Professional, or Enterprise)
-- **CMake 3.15 or newer** - [Download](https://cmake.org/download/)
-- **Git**: - [Download](- **Qt 5.15+** (optional, required for PlusApp)
+- **CMake 3.16.3 or newer** - [Download](https://cmake.org/download/)
+- **Git** - [Download](https://git-scm.com/downloads)
+- **Qt 5.15+** (optional, required for PlusApp)
 
 ### Linux (Ubuntu/Debian)
 
@@ -19,7 +20,7 @@ sudo apt-get install build-essential cmake git libxt-dev libgl1-mesa-dev
 
 For Qt support:
 ```bash
-sudo apt-get install qt5-default qttools5-dev
+sudo apt-get install qtbase5-dev qttools5-dev
 ```
 
 ### macOS
@@ -36,7 +37,6 @@ PlusLib is typically built as part of the PlusBuild superbuild, which handles al
 
 ```bash
 git clone https://github.com/PlusToolkit/PlusBuild.git
-cd PlusBuild
 ```
 
 ### Step 2: Create Build Directory
@@ -79,11 +79,11 @@ This will take significant time (30 minutes to several hours) as it downloads an
 Key CMake configuration options:
 
 ### Application Options
-- `PLUSBUILD_BUILD_PLUSAPP` - Build PlusApp GUI applications (default: OFF)
-- `PLUSBUILD_BUILD_PLUSLIB_WIDGETS` - Build Qt widgets (default: OFF)
+- `PLUSBUILD_BUILD_PLUSAPP` - Build PlusApp GUI applications (default: ON)
+- `PLUSBUILD_BUILD_PLUSLIB_WIDGETS` - Build Qt widgets (default: ON)
 
 ### Device Support
-- `PLUS_USE_OpenIGTLink` - Enable OpenIGTLink support (default: ON)
+- `PLUSBUILD_USE_OpenIGTLink` - Enable OpenIGTLink support (default: ON)
 - `PLUS_USE_NDI` - NDI tracking devices
 - `PLUS_USE_EPIPHAN` - Epiphan video capture cards
 - `PLUS_USE_ICCAPTURING_VIDEO` - IC Imaging Source cameras
@@ -100,7 +100,7 @@ Key CMake configuration options:
 
 If you need to build only PlusLib (without PlusBuild superbuild):
 
-1. Build or install all dependencies (VTK, ITK, etc.)
+1. Build or install all dependencies (VTK, ITK, IGSIO, etc.)
 2. Clone PlusLib:
    ```bash
    git clone https://github.com/PlusToolkit/PlusLib.git
@@ -109,12 +109,13 @@ If you need to build only PlusLib (without PlusBuild superbuild):
    ```bash
    mkdir PlusLib-bin
    cd PlusLib-bin
-   cmake -DVTK_DIR=/path/to/VTK-build ../PlusLib
+   cmake -DVTK_DIR=/path/to/VTK-build -DITK_DIR=/path/to/ITK-build -DIGSIO_DIR=/path/to/IGSIO-build ../PlusLib
    cmake --build . --config Release
    ```
 
-!!! warning
-    Building PlusLib standalone is complex due to numerous dependencies. Using PlusBuild is strongly recommended.
+:::{warning}
+Building PlusLib standalone is complex due to numerous dependencies. Using PlusBuild is strongly recommended.
+:::
 
 ## Running Tests
 
@@ -138,8 +139,8 @@ Tests will run and submit results to the CDash dashboard.
 
 After successful build:
 
-- **Binaries**: `PlusLib-bin/bin/Release/` (Windows) or `PlusLib-bin/bin/` (Linux/macOS)
-- **Libraries**: `PlusLib-bin/lib/Release/` (Windows) or `PlusLib-bin/lib/` (Linux/macOS)
+- **Binaries**: `PlusBuild-bin/bin/Release/` (Windows) or `PlusBuild-bin/bin/` (Linux/macOS)
+- **Libraries**: `PlusBuild-bin/lib/Release/` (Windows) or `PlusBuild-bin/lib/` (Linux/macOS)
 - **Test data**: Downloaded to `PlusLibData` directory
 
 ## Troubleshooting
@@ -154,7 +155,7 @@ The first build downloads and compiles all dependencies (VTK, ITK, etc.). Subseq
 
 ### CMake Version Too Old
 
-Update CMake to version 3.15 or newer.
+Update CMake to version 3.16.3 or newer.
 
 ### Git SSL Certificate Errors
 
@@ -170,5 +171,5 @@ Ensure Visual Studio is properly installed and run cmake from "Developer Command
 ## Next Steps
 
 - [Quick Start Guide](quick-start.md)
-- [Configuration Guide](../user-guide/configuration.md)
+- [Supported Devices](../devices/index.md)
 - [Contributing](../developer-guide/contributing.md)

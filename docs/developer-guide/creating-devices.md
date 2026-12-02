@@ -23,7 +23,6 @@ src/PlusDataCollection/
   MyVendorDevices/
     vtkPlusMyDevice.h
     vtkPlusMyDevice.cxx
-    CMakeLists.txt
 ```
 
 ### Header File Template
@@ -72,6 +71,9 @@ public:
   vtkSetMacro(DeviceParameter, int);
   vtkGetMacro(DeviceParameter, int);
 
+  vtkSetMacro(EnableSomeFeature, bool);
+  vtkGetMacro(EnableSomeFeature, bool);
+
 protected:
   vtkPlusMyDevice();
   virtual ~vtkPlusMyDevice();
@@ -90,7 +92,10 @@ private:
   void operator=(const vtkPlusMyDevice&);   // Not implemented
 
   /*! Device-specific parameter */
-  int m_DeviceParameter;
+  int DeviceParameter;
+
+  /*! Enable device-specific feature */
+  bool EnableSomeFeature;
 };
 
 #endif
@@ -103,11 +108,16 @@ private:
 #include "vtkPlusMyDevice.h"
 #include "vtkPlusDataSource.h"
 
+#include "vtkImageData.h"
+#include "vtkMatrix4x4.h"
+#include "vtkObjectFactory.h"
+
 vtkStandardNewMacro(vtkPlusMyDevice);
 
 //----------------------------------------------------------------------------
 vtkPlusMyDevice::vtkPlusMyDevice()
-  : m_DeviceParameter(0)
+  : DeviceParameter(0)
+  , EnableSomeFeature(false)
 {
   this->RequireImageOrientationInConfiguration = true;
   this->StartThreadForInternalUpdates = true; // or false for passive devices
@@ -122,7 +132,7 @@ vtkPlusMyDevice::~vtkPlusMyDevice()
 void vtkPlusMyDevice::PrintSelf(ostream& os, vtkIndent indent)
 {
   this->Superclass::PrintSelf(os, indent);
-  os << indent << "DeviceParameter: " << this->m_DeviceParameter << std::endl;
+  os << indent << "DeviceParameter: " << this->DeviceParameter << std::endl;
 }
 
 //----------------------------------------------------------------------------
@@ -144,7 +154,7 @@ PlusStatus vtkPlusMyDevice::WriteConfiguration(vtkXMLDataElement* rootConfigElem
 {
   XML_FIND_DEVICE_ELEMENT_REQUIRED_FOR_WRITING(deviceConfig, rootConfigElement);
 
-  deviceConfig->SetIntAttribute("DeviceParameter", this->m_DeviceParameter);
+  deviceConfig->SetIntAttribute("DeviceParameter", this->DeviceParameter);
 
   return PLUS_SUCCESS;
 }
@@ -165,7 +175,8 @@ PlusStatus vtkPlusMyDevice::InternalConnect()
   // Initialize device SDK
   // Open connection to hardware
   
-  if (/* connection failed */)
+  bool connected = true; // set to false if connection failed
+  if (!connected)
   {
     LOG_ERROR("Failed to connect to MyDevice");
     return PLUS_FAIL;
@@ -213,13 +224,15 @@ PlusStatus vtkPlusMyDevice::InternalUpdate()
   }
 
   // Get image from device
+  vtkSmartPointer<vtkImageData> imageData = vtkSmartPointer<vtkImageData>::New();
   // ...
   
   // Add frame to buffer
   this->FrameNumber++;
   if (videoSource->AddItem(imageData, 
-                           this->FrameNumber, 
-                           vtkPlusDevice::GetSystemTime()) != PLUS_SUCCESS)
+                           videoSource->GetInputImageOrientation(),
+                           US_IMG_BRIGHTNESS,
+                           this->FrameNumber) != PLUS_SUCCESS)
   {
     LOG_ERROR("Failed to add frame to buffer");
     return PLUS_FAIL;
@@ -238,7 +251,7 @@ PlusStatus vtkPlusMyDevice::InternalUpdate()
   // ... populate matrix ...
   
   // Add transform to buffer
-  if (toolSource->SetMatrix(matrix, vtkPlusDevice::GetSystemTime()) != PLUS_SUCCESS)
+  if (this->ToolTimeStampedUpdate(toolSource->GetId(), matrix, TOOL_OK, this->FrameNumber, UNDEFINED_TIMESTAMP) != PLUS_SUCCESS)
   {
     LOG_ERROR("Failed to set transform");
     return PLUS_FAIL;
@@ -266,20 +279,19 @@ IF(PLUS_USE_MYDEVICE)
   
   FIND_PACKAGE(MyDevice REQUIRED)
   
-  SET(PlusDataCollection_INCLUDE_DIRS ${PlusDataCollection_INCLUDE_DIRS}
+  LIST(APPEND ${PROJECT_NAME}_INCLUDE_DIRS
     ${CMAKE_CURRENT_SOURCE_DIR}/MyVendorDevices
-    ${MyDevice_INCLUDE_DIRS}
-    CACHE INTERNAL "" FORCE)
-  
-  SET(PlusDataCollection_LIBS ${PlusDataCollection_LIBS}
-    ${MyDevice_LIBRARIES}
-    CACHE INTERNAL "" FORCE)
-  
-  SET(PlusDataCollection_SRCS ${PlusDataCollection_SRCS}
-    MyVendorDevices/vtkPlusMyDevice.cxx
-    CACHE INTERNAL "" FORCE)
+    ${MyDevice_INCLUDE_DIRS})
+
+  LIST(APPEND ${PROJECT_NAME}_LIBS
+    ${MyDevice_LIBRARIES})
+
+  LIST(APPEND ${PROJECT_NAME}_SRCS
+    MyVendorDevices/vtkPlusMyDevice.cxx)
 ENDIF()
 ```
+
+Also add `#cmakedefine PLUS_USE_MYDEVICE` to `src/PlusConfigure.h.in` and `SET(PLUS_USE_MYDEVICE @PLUS_USE_MYDEVICE@)` to `src/UsePlusLib.cmake.in`, and add the option to PlusBuild (`CMakeLists.txt` and `SuperBuild/External_PlusLib.cmake`).
 
 ## Step 3: Register Device Factory
 
@@ -290,13 +302,9 @@ In `src/PlusDataCollection/vtkPlusDeviceFactory.cxx`, add:
   #include "vtkPlusMyDevice.h"
 #endif
 
-// In PointerToDevice():
+// In the vtkPlusDeviceFactory constructor:
 #ifdef PLUS_USE_MYDEVICE
-  if (STRCASECMP(deviceType, "MyDevice") == 0)
-  {
-    device = vtkPlusMyDevice::New();
-    return device;
-  }
+  RegisterDevice("MyDevice", "vtkPlusMyDevice", (PointerToDevice)&vtkPlusMyDevice::New);
 #endif
 ```
 
@@ -336,7 +344,7 @@ Create `Testing/vtkPlusMyDeviceTest.cxx`:
 int main(int argc, char* argv[])
 {
   // Read config file
-  std::string configFile = "MyDeviceTestConfig.xml";
+  std::string configFile = argc > 1 ? argv[1] : "MyDeviceTestConfig.xml";
   vtkSmartPointer<vtkXMLDataElement> configRoot = 
     vtkSmartPointer<vtkXMLDataElement>::Take(
       vtkXMLUtilities::ReadElementFromFile(configFile.c_str()));
@@ -375,7 +383,7 @@ int main(int argc, char* argv[])
   // Acquire some frames
   for (int i = 0; i < 100; i++)
   {
-    device->Update();
+    device->ForceUpdate();
   }
 
   // Stop
@@ -395,7 +403,7 @@ IF(PLUS_USE_MYDEVICE)
   TARGET_LINK_LIBRARIES(vtkPlusMyDeviceTest vtkPlusDataCollection)
   ADD_TEST(NAME vtkPlusMyDeviceTest
     COMMAND $<TARGET_FILE:vtkPlusMyDeviceTest>
-    --config-file=${TestDataDir}/MyDeviceTestConfig.xml)
+    ${ConfigFilesDir}/MyDeviceTestConfig.xml)
 ENDIF()
 ```
 

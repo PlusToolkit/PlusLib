@@ -13,14 +13,14 @@ Global configuration management for Plus applications.
 **Key Methods:**
 ```cpp
 static vtkPlusConfig* GetInstance();
-PlusStatus ReadConfiguration(vtkXMLDataElement* configRootElement);
-PlusStatus SaveConfiguration(const std::string& filename);
+PlusStatus LoadApplicationConfiguration();
+PlusStatus SaveApplicationConfigurationToFile();
 ```
 
 **Usage:**
 ```cpp
 vtkPlusConfig* config = vtkPlusConfig::GetInstance();
-config->ReadConfiguration(configElement);
+config->LoadApplicationConfiguration();
 ```
 
 #### PlusXmlUtils
@@ -82,20 +82,19 @@ Represents a data stream (video, tracking, field data).
 
 **Key Methods:**
 ```cpp
-vtkPlusBuffer* GetBuffer();
-PlusStatus GetLatestTrackedFrame(PlusTrackedFrame* frame);
-const char* GetId();
+ItemStatus GetLatestStreamBufferItem(StreamBufferItem* bufferItem);
+std::string GetId() const;
 ```
 
 ### vtkPlusBuffer
 
-Circular buffer for storing tracked frames.
+Circular buffer for storing data items.
 
 **Key Methods:**
 ```cpp
-ItemStatus GetLatestTrackedFrame(PlusTrackedFrame* trackedFrame);
-ItemStatus GetTrackedFrame(double timestamp, PlusTrackedFrame* trackedFrame);
-ItemStatus AddItem(PlusTrackedFrame* frame);
+ItemStatus GetLatestStreamBufferItem(StreamBufferItem* bufferItem);
+ItemStatus GetStreamBufferItemFromTime(double time, StreamBufferItem* bufferItem, DataItemTemporalInterpolationType interpolation);
+PlusStatus AddItem(const igsioVideoFrame* frame, long frameNumber, const std::array<int, 3>& clipRectangleOrigin, const std::array<int, 3>& clipRectangleSize);
 int GetNumberOfItems();
 ```
 
@@ -103,25 +102,26 @@ int GetNumberOfItems();
 
 ### vtkPlusProbeCalibrationAlgo
 
-Probe (stylus) calibration using phantom-based methods.
+Probe calibration using phantom-based methods.
 
 **Key Methods:**
 ```cpp
 PlusStatus ReadConfiguration(vtkXMLDataElement* config);
-PlusStatus Calibrate();
-vtkMatrix4x4* GetImageToProbeTransformMatrix();
+PlusStatus Calibrate(vtkIGSIOTrackedFrameList* validationTrackedFrameList, vtkIGSIOTrackedFrameList* calibrationTrackedFrameList, vtkIGSIOTransformRepository* transformRepository, const std::vector<PlusNWire>& nWires);
+void GetImageToProbeTransformMatrix(vtkMatrix4x4* imageToProbeMatrix);
 ```
 
 **Configuration:**
 ```xml
-<ProbeCalibration>
-  <Segmentation
-    ClipRectangleOrigin="0 0"
-    ClipRectangleSize="640 480" />
-  <Optimization
-    MaximumIterations="500"
-    OptimizationMethod="2" />
-</ProbeCalibration>
+<Segmentation
+  ClipRectangleOrigin="0 0"
+  ClipRectangleSize="640 480" />
+<vtkPlusProbeCalibrationAlgo
+  ImageCoordinateFrame="Image"
+  ProbeCoordinateFrame="Probe"
+  PhantomCoordinateFrame="Phantom"
+  ReferenceCoordinateFrame="Reference"
+  OptimizationMethod="2D" />
 ```
 
 ### vtkPlusPhantomLandmarkRegistrationAlgo
@@ -131,9 +131,8 @@ Landmark-based phantom registration.
 **Key Methods:**
 ```cpp
 PlusStatus ReadConfiguration(vtkXMLDataElement* config);
-PlusStatus SetPhantomCoordinates(vtkPoints* points);
-PlusStatus SetRecordedPoints(vtkPoints* points);
-PlusStatus LandmarkRegister();
+vtkPoints* GetRecordedLandmarks_Reference();
+PlusStatus LandmarkRegister(vtkIGSIOTransformRepository* aTransformRepository = NULL);
 vtkMatrix4x4* GetPhantomToReferenceTransformMatrix();
 ```
 
@@ -144,7 +143,7 @@ Linear object (e.g., wire) based phantom registration.
 **Key Methods:**
 ```cpp
 PlusStatus ReadConfiguration(vtkXMLDataElement* config);
-PlusStatus Register();
+PlusStatus LinearObjectRegister(vtkIGSIOTransformRepository* aTransformRepository = NULL);
 ```
 
 ### vtkPlusTemporalCalibrationAlgo
@@ -154,17 +153,14 @@ Temporal calibration between video and tracking streams.
 **Key Methods:**
 ```cpp
 PlusStatus ReadConfiguration(vtkXMLDataElement* config);
-PlusStatus Update();
-double GetVideoOffset();
+PlusStatus Update(TEMPORAL_CALIBRATION_ERROR& error);
+PlusStatus GetMovingLagSec(double& lag);
 ```
 
 **Configuration:**
 ```xml
-<TemporalCalibration>
-  <SamplingResolutionSec>0.001</SamplingResolutionSec>
-  <MaximumMovingLagSec>0.08</MaximumMovingLagSec>
-  <FixedLagSec>0.05</FixedLagSec>
-</TemporalCalibration>
+<vtkPlusTemporalCalibrationAlgo
+  MaximumMovingLagSec="0.5" />
 ```
 
 ### vtkPlusPivotCalibrationAlgo
@@ -174,9 +170,9 @@ Pivot calibration for tracked stylus tools.
 **Key Methods:**
 ```cpp
 PlusStatus ReadConfiguration(vtkXMLDataElement* config);
-PlusStatus AddToolToReferenceTransform(vtkMatrix4x4* matrix);
-PlusStatus DoPivotCalibration();
-void GetToolTipToToolTransform(vtkMatrix4x4* matrix);
+PlusStatus InsertNextCalibrationPoint(vtkMatrix4x4* matrix);
+PlusStatus DoPivotCalibration(vtkIGSIOTransformRepository* aTransformRepository = NULL);
+vtkMatrix4x4* GetPivotPointToMarkerTransformMatrix();
 ```
 
 ### vtkPlusSpacingCalibAlgo
@@ -185,14 +181,13 @@ Ultrasound image spacing calibration.
 
 **Key Methods:**
 ```cpp
-PlusStatus ReadConfiguration(vtkXMLDataElement* config);
-PlusStatus Calibrate();
-PlusStatus GetSpacing(double spacing[3]);
+void SetInputs(vtkIGSIOTrackedFrameList* trackedFrameList, const std::vector<PlusNWire>& nWires);
+PlusStatus GetSpacing(double spacing[2]);
 ```
 
 ## Transform Management
 
-### igsioTransformRepository
+### vtkIGSIOTransformRepository
 
 Manages coordinate system transforms.
 
@@ -247,15 +242,13 @@ LOG_TRACE("Trace message");
 
 ## Image Processing
 
-### PlusVideoFrame
+### igsioVideoFrame
 
 Utilities for video frame I/O and manipulation.
 
 **Key Methods:**
 ```cpp
-static PlusStatus ReadImageFromFile(const std::string& filename, vtkImageData* image);
-static PlusStatus SaveImageToFile(const std::string& filename, vtkImageData* image);
-static PlusStatus FlipImage(vtkImageData* image, FlipInfoType flipInfo);
+static igsioStatus ReadImageFromFile(igsioVideoFrame& frame, const char* fileName);
 ```
 
 ## Common Patterns
@@ -316,7 +309,7 @@ PlusStatus MyFunction()
 
 ## Full API Documentation
 
-For complete API documentation with all classes and methods, see the [generated Doxygen documentation](http://perk-software.cs.queensu.ca/plus/doc/nightly/dev/).
+For complete API documentation with all classes and methods, [generate the Doxygen documentation](https://github.com/PlusToolkit/PlusBuild/blob/master/Docs/BuildInstructionsWindows.md#generating-documentation).
 
 ## Module-Specific Documentation
 

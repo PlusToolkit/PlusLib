@@ -19,18 +19,18 @@ PlusLib uses CTest (part of CMake) for automated testing. Tests verify:
 Configure with testing enabled:
 
 ```bash
-cmake -DBUILD_TESTING=ON -DPLUS_USE_testsuite=ON ..
+cmake -DBUILD_TESTING=ON ..
 ```
 
 **CMake Options:**
 - `BUILD_TESTING`: Enable CTest framework (default: ON)
-- `PLUS_USE_testsuite`: Download test data (default: OFF)
+- `PLUSBUILD_DOWNLOAD_PLUSLIBDATA`: Download test data, set in PlusBuild (default: ON)
 
 ### Test Data
 
 Test data is automatically downloaded from:
 ```
-<http://perk-software.cs.queensu.ca/plus/testdata/>
+https://github.com/PlusToolkit/PlusLibData
 ```
 
 Stored locally in: `PlusLibData/TestImages/`
@@ -41,7 +41,7 @@ Stored locally in: `PlusLibData/TestImages/`
 
 **Command line:**
 ```bash
-ctest
+ctest -C Release
 ```
 
 **Or use helper scripts:**
@@ -62,17 +62,12 @@ cd PlusLib-bin
 
 **By name:**
 ```bash
-ctest -R vtkProbeCalibration
-```
-
-**By label:**
-```bash
-ctest -L Calibration
+ctest -C Release -R vtkDataCollectorTest
 ```
 
 **Exclude tests:**
 ```bash
-ctest -E SlowTest
+ctest -C Release -E vtkDataCollectorTest
 ```
 
 ### Verbose Output
@@ -128,26 +123,6 @@ Tests are organized by module:
 - Volume reconstruction algorithms
 - Hole filling
 
-### Test Labels
-
-Common labels:
-- `Calibration`: Calibration algorithms
-- `Device`: Device interfaces
-- `IO`: Input/output operations
-- `Rendering`: Visualization
-- `Slow`: Long-running tests
-- `RequiresDevice`: Needs hardware
-
-List all labels:
-```bash
-ctest --print-labels
-```
-
-Run by label:
-```bash
-ctest -L Calibration
-```
-
 ## Test Types
 
 ### Unit Tests
@@ -162,7 +137,7 @@ int vtkPlusMathTest(int argc, char* argv[])
   double v2[3] = {0, 1, 0};
   double result[3];
   
-  PlusMath::Cross(v1, v2, result);
+  vtkMath::Cross(v1, v2, result);
   
   if (result[0] != 0 || result[1] != 0 || result[2] != 1)
   {
@@ -296,7 +271,6 @@ ADD_TEST(NAME MyTest
 
 # Set test properties
 SET_TESTS_PROPERTIES(MyTest PROPERTIES
-  LABELS "MyModule"
   TIMEOUT 30
 )
 ```
@@ -308,7 +282,7 @@ Reference test data in tests:
 ```cmake
 ADD_TEST(NAME MyTest
   COMMAND $<TARGET_FILE:MyTest>
-    --config-file=${TestDataDir}/TestConfig.xml
+    --config-file=${ConfigFilesDir}/TestConfig.xml
     --baseline=${TestDataDir}/BaselineImage.mha
     --input-seq=${TestDataDir}/InputSequence.mha
 )
@@ -410,11 +384,8 @@ ctest -D Continuous
 Before committing code:
 
 ```bash
-# Quick test
+# Full test
 ctest -j8
-
-# Full test including slow tests
-ctest -j8 -L ""
 
 # Memory check
 ctest -D ExperimentalMemCheck
@@ -441,14 +412,14 @@ See [Test Dashboards](dashboards.md) for details.
 Measure execution time:
 
 ```cpp
-#include "vtkPlusAccurateTimer.h"
+#include "vtkIGSIOAccurateTimer.h"
 
-double startTime = vtkPlusAccurateTimer::GetSystemTime();
+double startTime = vtkIGSIOAccurateTimer::GetSystemTime();
 
 // Code to measure
 PerformOperation();
 
-double elapsed = vtkPlusAccurateTimer::GetSystemTime() - startTime;
+double elapsed = vtkIGSIOAccurateTimer::GetSystemTime() - startTime;
 LOG_INFO("Operation took " << elapsed << " seconds");
 
 // Fail if too slow
@@ -464,8 +435,6 @@ if (elapsed > maxAllowedTime)
 Monitor memory:
 
 ```cpp
-#include "vtkPlusAccurateTimer.h"
-
 size_t initialMemory = GetCurrentMemoryUsage();
 
 // Code to measure
@@ -506,14 +475,15 @@ LOG_INFO("Memory used: " << memoryUsed / 1024.0 / 1024.0 << " MB");
 ```cpp
 int TestConfiguration()
 {
-  vtkSmartPointer<vtkPlusConfig> config = 
-    vtkSmartPointer<vtkPlusConfig>::New();
+  vtkSmartPointer<vtkPlusDataCollector> dataCollector = 
+    vtkSmartPointer<vtkPlusDataCollector>::New();
   
-  if (config->ReadConfiguration(configFile) != PLUS_SUCCESS)
+  if (dataCollector->ReadConfiguration(configFile) != PLUS_SUCCESS)
     return EXIT_FAILURE;
     
   // Verify configuration values
-  if (config->GetDeviceCount() != expectedCount)
+  DeviceCollection devices;
+  if (dataCollector->GetDevices(devices) != PLUS_SUCCESS || devices.size() != expectedCount)
     return EXIT_FAILURE;
     
   return EXIT_SUCCESS;
@@ -537,7 +507,7 @@ int TestDevice()
   // Acquire some frames
   for (int i = 0; i < 100; i++)
   {
-    device->Update();
+    device->ForceUpdate();
   }
   
   device->StopRecording();

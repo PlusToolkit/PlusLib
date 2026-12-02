@@ -17,7 +17,7 @@ int main(int argc, char* argv[])
   // Read configuration file
   vtkSmartPointer<vtkXMLDataElement> configRootElement = 
     vtkSmartPointer<vtkXMLDataElement>::Take(
-      vtkXMLUtilities::ReadElementFromFile("PlusConfig.xml"));
+      vtkXMLUtilities::ReadElementFromFile("PlusDeviceSet.xml"));
   
   if (configRootElement == NULL)
   {
@@ -62,13 +62,13 @@ int main(int argc, char* argv[])
 
 ## Configuration File Example
 
-Create a `PlusConfig.xml` file:
+Create a `PlusDeviceSet.xml` file:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <PlusConfiguration version="2.8">
 
-  <DataCollection StartupDelay="1.0">
+  <DataCollection StartupDelaySec="1.0">
     <DeviceSet
       Name="PlusServer: Saved dataset"
       Description="Replay a recorded sequence file" />
@@ -80,6 +80,9 @@ Create a `PlusConfig.xml` file:
       <DataSources>
         <DataSource Type="Video" Id="Video" />
       </DataSources>
+      <OutputChannels>
+        <OutputChannel Id="VideoStream" VideoDataSourceId="Video" />
+      </OutputChannels>
     </Device>
 
   </DataCollection>
@@ -106,27 +109,24 @@ if (dataCollector->GetDevice(device, "VideoDevice") != PLUS_SUCCESS)
   return EXIT_FAILURE;
 }
 
-// Get a data source from the device
-vtkPlusDataSource* videoSource = NULL;
-if (device->GetFirstActiveOutputVideoSource(videoSource) != PLUS_SUCCESS)
+// Get an output channel from the device
+vtkPlusChannel* channel = NULL;
+if (device->GetFirstOutputChannel(channel) != PLUS_SUCCESS)
 {
-  LOG_ERROR("Unable to get video source");
+  LOG_ERROR("Unable to get output channel");
   return EXIT_FAILURE;
 }
 
-// Get the buffer
-vtkPlusBuffer* buffer = videoSource->GetBuffer();
-
 // Get latest frame
-PlusTrackedFrame frame;
-if (buffer->GetLatestTrackedFrame(&frame) == ITEM_OK)
+igsioTrackedFrame frame;
+if (channel->GetTrackedFrame(frame) == PLUS_SUCCESS)
 {
   // Access image data
   vtkImageData* imageData = frame.GetImageData()->GetImage();
   
   // Access transform
   vtkMatrix4x4* matrix = vtkMatrix4x4::New();
-  if (frame.GetCustomFrameTransform("ProbeToTracker", matrix))
+  if (frame.GetFrameTransform(igsioTransformName("Probe", "Tracker"), matrix) == PLUS_SUCCESS)
   {
     // Use the transform
   }
@@ -152,24 +152,22 @@ if (calibration->ReadConfiguration(configElement) != PLUS_SUCCESS)
   return EXIT_FAILURE;
 }
 
-// Set input data (tracked ultrasound frames)
-calibration->SetInputs(trackedFrameList, transformRepository);
-
-// Run calibration
-if (calibration->Calibrate() != PLUS_SUCCESS)
+// Run calibration on tracked ultrasound frames that contain segmentation results
+if (calibration->Calibrate(validationTrackedFrameList, calibrationTrackedFrameList, transformRepository, nWires) != PLUS_SUCCESS)
 {
   LOG_ERROR("Calibration failed");
   return EXIT_FAILURE;
 }
 
 // Get calibration result
-vtkMatrix4x4* imageToProbeMatrix = calibration->GetImageToProbeTransformMatrix();
+vtkSmartPointer<vtkMatrix4x4> imageToProbeMatrix = vtkSmartPointer<vtkMatrix4x4>::New();
+calibration->GetImageToProbeTransformMatrix(imageToProbeMatrix);
 ```
 
 ## Using Transform Repository
 
 ```cpp
-#include "igsioTransformRepository.h"
+#include "vtkIGSIOTransformRepository.h"
 
 // Create transform repository
 vtkSmartPointer<vtkIGSIOTransformRepository> transformRepo = 
@@ -235,7 +233,7 @@ target_link_libraries(MyPlusApp
 
 ## Next Steps
 
-- Read the [User Guide](../user-guide/configuration.md) for detailed configuration options
+- See [Supported Devices](../devices/index.md) for detailed configuration options
 - Explore [Developer Guide](../developer-guide/api-reference.md) for API details
 - Check out example applications in PlusApp repository
 - See [Testing](../testing/running-tests.md) for information on running tests

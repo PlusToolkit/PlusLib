@@ -59,6 +59,14 @@ OpenIGTLink communication:
 - Command execution
 - Network protocol implementation
 
+### PlusServer
+
+OpenIGTLink server and commands.
+
+### PlusUsSimulator
+
+Ultrasound simulator.
+
 ### PlusVolumeReconstruction
 
 Volume reconstruction from tracked ultrasound:
@@ -77,7 +85,7 @@ Qt-based UI components for applications.
 
 ## Supported Platforms
 
-- **Windows 10/11** (x64) - Primary platform
+- **Windows 10/11** (32-bit and 64-bit) - Primary platform
 - **Linux** (Ubuntu 20.04+) - Fully supported
 - **macOS**: - Limited support
 
@@ -88,8 +96,9 @@ PlusLib builds upon well-established open-source libraries:
 - **VTK** (Visualization Toolkit) - 3D graphics and visualization
 - **ITK** (Insight Toolkit) - Image processing
 - **OpenIGTLink**: - Real-time communication protocol
-- **Qt5/Qt6** - GUI framework (optional)
-- **IGSTK**: - Image-guided surgery toolkit
+- **Qt5** - GUI framework (optional)
+- **IGSIO** - Tracked frames, sequence files, and transforms
+
 ## Design Principles
 
 1. **Modularity**: Each component can be used independently

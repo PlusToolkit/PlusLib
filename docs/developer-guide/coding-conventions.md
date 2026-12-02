@@ -74,12 +74,11 @@ if (condition) {
 }
 ```
 
-Add a blank line after opening bracket:
+Add a line break after opening bracket:
 
 ```cpp
 void MyFunction()
 {
-  
   int x = 5;
   // ...
 }
@@ -112,8 +111,7 @@ Use `PlusStatus` (PLUS_SUCCESS/PLUS_FAIL) for return codes:
 ```cpp
 PlusStatus vtkPlusMyDevice::Connect()
 {
-  
-  if (m_DeviceName.empty())
+  if (this->DeviceName.empty())
   {
     LOG_ERROR("Device name is not set");
     return PLUS_FAIL;
@@ -229,8 +227,7 @@ Don't use VTK IO classes directly. Use Plus functions instead:
 
 ```cpp
 // Correct
-PlusVideoFrame::ReadImageFromFile("image.mha", image);
-PlusVideoFrame::SaveImageToFile("output.mha", image);
+igsioVideoFrame::ReadImageFromFile(frame, "image.mha");
 
 // Incorrect - don't use VTK IO directly
 vtkMetaImageReader* reader = vtkMetaImageReader::New();
