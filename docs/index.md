@@ -35,7 +35,7 @@ PlusLib supports **58+ devices** across multiple categories. See [All Devices](d
 
 ## License
 
-PlusLib is licensed under the BSD-3-Clause License. See [License](about/license.md) for details.
+PlusLib is licensed under a BSD-style license. See [License](about/license.md) for details.
 
 ## Citation
 
