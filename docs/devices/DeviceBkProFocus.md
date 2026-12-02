@@ -32,9 +32,9 @@
   - **AcquisitionRate**: Image retrieval may slow down the exam software, so keep the frame rate low by default (Optional, default: `1`)
   - **LocalTimeOffsetSec**: (Optional, default: `0`)
 
-  - **IniFileName**. INI file name. Is the name of the BK ini file that stores connection and acquisition settings.
-  If a relative path is specified then it is relative to the device set configuration directory.
-  See an example [INI file](#example-bk-ini-file-inifileini) below. (Required)
+  - **ScannerAddress**: Host name or IP address of the BK scanner. (Required)
+  - **OemPort**: Port number of the OEM interface of the scanner. (Required)
+  - **OfflineTestingFilePath**: Image file that is used instead of the scanner for offline testing. (Required)
 
   - **ContinuousStreamingEnabled**: Uses continuous image streaming for significantly faster image transfer. (Optional, default: `FALSE`)
     - TRUE: Use fast image transfer useing GRAB_FRAME command. This feature may require additional license from BK and locking image size on the BK scanner (see in [Installation](#installation) section).

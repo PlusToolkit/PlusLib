@@ -9,8 +9,8 @@ For hardware-free testing and simulation purposes, any previous recording (saved
 - **Type**: `SavedDataSource` (Required)
 - **AcquisitionRate**: (Optional, default: `10`)
 - **LocalTimeOffsetSec**: (Optional, default: `0`)
-- **ToolReferenceFrame**: (Optional, default: `Tracker`)
-- **SequenceMetafile**: Name of input sequence metafile with path to tracking buffer data. (Required)
+- **ToolReferenceFrame**: (Optional, default: the device Id)
+- **SequenceFile**: Name of input sequence metafile with path to tracking buffer data. (Required)
 - **RepeatEnabled**: Flag to enable saved dataset looping. If it's enabled, the video source will continuously play saved data (starts playing from the beginning when the end is reached). (Optional, default: `FALSE`)
 - **UseOriginalTimestamps**: Flag to read the timestamps from the file and use them in the output (instead of the current time). (Optional, default: `FALSE`)
 - **UseData**: Three types of data that can be used: (Optional, default: `IMAGE`)
@@ -22,8 +22,8 @@ For hardware-free testing and simulation purposes, any previous recording (saved
         - **PortUsImageOrientation**: (Required)
         - **BufferSize**: (Optional, default: `150`)
         - **AveragedItemsForFiltering**: (Optional, default: `20`)
-        - **ClipRectangleOrigin**: (Optional, default: `0 0 0`)
-        - **ClipRectangleSize**: (Optional, default: `0 0 0`)
+        - **ClipRectangleOrigin**: (Optional, default: `-1 -1 -1`)
+        - **ClipRectangleSize**: (Optional, default: `-1 -1 -1`)
 
 ## Example configuration file for simple replay of all image and transform data - PlusDeviceSet_Server_Sim_NwirePhantom.xml
 

@@ -97,7 +97,7 @@ Camera calibration determines optical properties of your camera (distortion, foc
 - The creation of a custom calibration file for your camera is **strongly** recommended.  Failure to do so can result in erroneous and/or unstable measurements.
 - **Type**: `OpticalMarkerTracker` (Required)
 - **CameraCalibrationFile**: Camera calibration file containing device-specific parameters measured by the camera calibration utility. Path is relative to [DeviceSetConfigurationDirectory](../file-formats/FileApplicationConfiguration.md). (Required)
-- **ToolReferenceFrame**: (Optional, default: `Tracker`)
+- **ToolReferenceFrame**: (Optional, default: the device Id)
 - **TrackingMethod**: Tracking method. (Optional, default: `OPTICAL`)
       - `OPTICAL` uses just RGB video.
       - `OPTICAL_AND_DEPTH` uses depth data and RGB video (work in progress).

@@ -28,10 +28,10 @@ No need to install any extra software. The StealthStation needs to be connected 
 
 ## Device configuration settings
 
-- **Type**: `StealthLink` (Required)
+- **Type**: `StealthLinkTracker` (Required)
 - **AcquisitionRate**: (Optional, default: `30`)
 - **LocalTimeOffsetSec**: (Optional, default: `0`)
-- **ToolReferenceFrame**: (Optional, default: `Tracker`)
+- **ToolReferenceFrame**: (Optional, default: the device Id)
 - **ServerAddress**. IP address of the StealthStation. (Required)
 - **ServerPort**. Port number of the StealthStation. (Required)
 - **ImageTransferRequiresPatientRegistration**: (Optional, default: `TRUE`)

@@ -85,8 +85,8 @@ PlusServerRemoteControl.exe --command=GET_EXAM_DATA --device=StealthLinkDevice -
 <Command Name="ResumeVolumeReconstruction" VolumeReconstructorDeviceId="VolumeReconstructorDevice" />
 <Command Name="GetVolumeReconstructionSnapshot" VolumeReconstructorDeviceId="VolumeReconstructorDevice" OutputVolDeviceName="recvol_Reference" />
 <Command Name="StopVolumeReconstruction" VolumeReconstructorDeviceId="VolumeReconstructorDevice" OutputVolDeviceName="recvol_Reference" OutputVolFilename="recvol_Reference.mha"/>
-<Command Name="SetUsParameter" UsDeviceId="USDevice"><Parameter Name="Depth" Value="50"/></Command>
-<Command Name="GetUsParameter" UsDeviceId="USDevice"><Parameter Name="Depth"/></Command>
+<Command Name="SetUsParameter" UsDeviceId="USDevice"><Parameter Name="DepthMm" Value="50"/></Command>
+<Command Name="GetUsParameter" UsDeviceId="USDevice"><Parameter Name="DepthMm"/></Command>
 ```
 
 ## OpenIGTLinkRemoteExec interface specification
@@ -123,11 +123,11 @@ PlusServerRemoteControl.exe --command=GET_EXAM_DATA --device=StealthLinkDevice -
 - **RequestDeviceIds**: returns a list of available device IDs
     - **DeviceType**: restrict the returned list of devices to a specific type (VirtualCapture, VirtualVolumeReconstructor, etc.)
 - **StartRecording**: starts recording to file
-    - **CaptureDeviceId** (Required)
+    - **CaptureDeviceId** (Required if **ChannelId** is not specified)
     - **OutputFilename**
     - **EnableCompression**: Set capture device to record compressed data. Only supported with .nrrd capture.
 - **StopRecording**: stops recording to file
-    - **CaptureDeviceId**: (Required)
+    - **CaptureDeviceId**: (Required if **ChannelId** is not specified)
     - **OutputFilename**: overrides the value that was defined in StartRecording
 - **ReconstructVolume**: reconstruct a volume from a file and writes the result to a file and/or sends through OpenIGTLink; sets OutputOrigin and OutputExtent so that all the frames fit
     - **VolumeReconstructorDeviceId**: name of the volume reconstructor device that contains the reconstruction parameters (if not specified then the first volume reconstructor device will be used)
@@ -164,10 +164,10 @@ PlusServerRemoteControl.exe --command=GET_EXAM_DATA --device=StealthLinkDevice -
     - **TransformName**: transform name in CoordinateSystem1ToCoordinateSystem2 format
 - **SaveConfig**: save the config file
     - **Filename**: target filename, if not specified then the current device set configuration file will be updated
-- **GetExamData**: acquire the current image from the StealthStation. This command can only be used for stealthlink connection.
-    - **volumeEmbeddedTransformToFrame**: Specify in which coordinate system the volume will be represented. Example: Ras, Reference, Tracker, or any other coordinate system defined in PLUS (The default value is Ras)
-    - **dicomDirectory**: The directory where the dicom images will be stored. (The default value is the same as PLUS output directory)
-    - **keepReceivedDicomFiles**: StealthLink sends the volume as dicom images. Leave this if you want to keep the dicom files in your computer's directory. (The default value is FALSE, as in the files will be deleted after volume has been created)
+- **ExamData**: acquire the current image from the StealthStation. This command can only be used for stealthlink connection.
+    - **VolumeEmbeddedTransformToFrame**: Specify in which coordinate system the volume will be represented. Example: Ras, Reference, Tracker, or any other coordinate system defined in PLUS (The default value is Ras)
+    - **DicomImagesOutputDirectory**: The directory where the dicom images will be stored. (The default value is the StealthLinkDicomOutput directory in the PLUS output directory)
+    - **KeepReceivedDicomFiles**: StealthLink sends the volume as dicom images. Leave this if you want to keep the dicom files in your computer's directory. (The default value is FALSE, as in the files will be deleted after volume has been created)
 - **SendText**: sends text to the device. This command can only be used for GenericSerialDevice. Returns the command response received from the serial device.
     - **DeviceId**: Device ID of the GenericSerialDevice (Required)
     - **Text**: String to be sent to the serial device (Required)
@@ -176,7 +176,7 @@ PlusServerRemoteControl.exe --command=GET_EXAM_DATA --device=StealthLinkDevice -
 
 ### Ultrasound imaging parameter commands
 
-PlusServer can change and retrieve ultrasound imaging parameters over OpenIGTLink using the SetUSParameter and GetUsParameter commands.
+PlusServer can change and retrieve ultrasound imaging parameters over OpenIGTLink using the SetUsParameter and GetUsParameter commands.
 
 #### Commands
 

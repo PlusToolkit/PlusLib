@@ -12,7 +12,7 @@ the [application configuration file](FileApplicationConfiguration.md).
 
 Any text editor can be used for viewing the log files, but a log viewer software is recommended.
 
-The log file format is compatible with the free [LogExpert log viewer](http://logexpert.codeplex.com/).
+The log file format is compatible with the free [LogExpert log viewer](https://github.com/LogExperts/LogExpert/).
 With LogExpert you can even monitor the log file in real-time, while a Plus application is running for more convenient
 reading and define custom trigger actions (start a process, bookmark the location, flash an icon, etc).
 

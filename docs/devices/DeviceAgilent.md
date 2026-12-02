@@ -14,7 +14,7 @@
 
   - **AcquisitionRate**: (Optional, default: `50`)
   - **LocalTimeOffsetSec**: (Optional, default: `0`)
-  - **ToolReferenceFrame**: (Optional, default: `Tracker`)
+  - **ToolReferenceFrame**: (Optional, default: the device Id)
   - **SampleFrequencyHz**: The frequency to collect samples. (Optional, default: `420000000`)
   - **DelayTimeSec**: The time to delay before processing data (Optional, default: `0.000002`)
   - **SampleCountPerAcquisition**: (Optional, default: `11350`)

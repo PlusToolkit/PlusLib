@@ -18,7 +18,7 @@ This device can recognize text (in the language specified by `Language`) from a 
         - **InputChannel**: (Required)
 	          - **Id**: The id of this input channel (Required)
 
-## Example configuration file PlusDeviceSet_PlusServer_tesseract.xml
+## Example configuration file PlusDeviceSet_Server_VirtualTextRecognizer.xml
 
 ```xml
 <PlusConfiguration version="2.3">

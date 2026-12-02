@@ -42,7 +42,7 @@ Notes:
         - **GainPercent**
         - **TimeGainCompensation**
         - **Intensity**
-        - **Sector**
+        - **SectorPercent**
         - **ZoomFactor**
         - **SoundVelocity**
     - **DataSources**: Multiple `DataSource` child elements are allowed, one for each data type (`PortName` indicates the data type) (Required)
@@ -54,8 +54,8 @@ Notes:
             - **ImageType**: (Optional, default: `BRIGHTNESS`)
             - **BufferSize**: (Optional, default: `150`)
             - **AveragedItemsForFiltering**: (Optional, default: `20`)
-            - **ClipRectangleOrigin**: (Optional, default: `0 0 0`)
-            - **ClipRectangleSize**: (Optional, default: `0 0 0`)
+            - **ClipRectangleOrigin**: (Optional, default: `-1 -1 -1`)
+            - **ClipRectangleSize**: (Optional, default: `-1 -1 -1`)
 
 ### Ulterius interface specific Device attributes:
 

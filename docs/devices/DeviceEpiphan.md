@@ -36,8 +36,8 @@ Need to install the drivers and software from [VGA2USB-LR download](http://www.e
        - **ImageType**: Color image acquisition is supported by setting the imaging device's common attribute `ImageType="RGB_COLOR"` as shown in the Epiphan Color Video Capture example. (Optional, default: `BRIGHTNESS`)
        - **BufferSize**: (Optional, default: `150`)
        - **AveragedItemsForFiltering**: (Optional, default: `20`)
-       - **ClipRectangleOrigin**: Software clipping, applied on top of the hardware clipping region. (Optional, default: `0 0 0`)
-       - **ClipRectangleSize**: Software clipping, applied on top of the hardware clipping region. (Optional, default: `0 0 0`)
+       - **ClipRectangleOrigin**: Software clipping, applied on top of the hardware clipping region. (Optional, default: `-1 -1 -1`)
+       - **ClipRectangleSize**: Software clipping, applied on top of the hardware clipping region. (Optional, default: `-1 -1 -1`)
 
 ## Example configuration file PlusDeviceSet_Server_EpiphanVideoCapture.xml
 

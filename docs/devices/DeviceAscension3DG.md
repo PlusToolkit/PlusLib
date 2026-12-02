@@ -28,7 +28,7 @@ To support medSAFE models Plus have to be built with PLUS_USE_Ascension3DGm conf
 
   - **AcquisitionRate**: (Optional, default: `50`)
   - **LocalTimeOffsetSec**: (Optional, default: `0`)
-  - **ToolReferenceFrame**: (Optional, default: `Tracker`)
+  - **ToolReferenceFrame**: (Optional, default: the device Id)
 
 
   - **FilterAcWideNotch**: AC wide notch filter status flag. (Optional, default: `0`)

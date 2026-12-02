@@ -38,7 +38,7 @@
 - **DynRangeDb**: Dynamic Range [dB] of B-mode ultrasound. If not specified (or value is <0) then the current value is kept. (Optional)
 - **GainPercent**: Is the gain percentage of B-mode ultrasound. If not specified (or value is <0) then the current value is kept. Valid range: 0-100. (Optional)
 - **PowerDb**: Power to be used for imaging, as a number of dB below maximum. If not specified (or value is >0) then the current value is kept. Valid range is -20 to 0. (Optional)
-- **FocusDepthPercent**: Depth of the focus point in the ultrasound frame, normalized to [0, 100]. Valid range is 0 to 100. (Optional, default: `50`)
+- **FocusDepthPercent**: Depth of the focus point in the ultrasound frame, normalized to [0, 100]. Valid range is 0 to 100. If not specified then the current value is kept. (Optional)
 - **SpeckleReductionEnabled**: Enable (`TRUE`) or disable (`FALSE`) speckle reduction (ClearView) filtering of B-mode ultrasound. If not specified then the current value is kept. (Optional)
 - **SpeckleReductionMethod**: Speckle reduction filter method, specified as either a value of the Telemed `CLEAR_VIEW` enumeration (for example `306`) or a human-readable enum token (for example `SRF_NVC6`). The value encodes the filter family (hundreds digit) and the filtration level (1-16 within each family, higher = stronger filtering). If not specified (or value is <0) then the current value is kept. (Optional)
 
@@ -78,8 +78,8 @@ All Telemed-specific parameters above can also be changed/retrieved at runtime b
         - **PortUsImageOrientation**: (Required)
         - **BufferSize**: (Optional, default: `150`)
         - **AveragedItemsForFiltering**: (Optional, default: `20`)
-        - **ClipRectangleOrigin**: (Optional, default: `0 0 0`)
-        - **ClipRectangleSize**: (Optional, default: `0 0 0`)
+        - **ClipRectangleOrigin**: (Optional, default: `-1 -1 -1`)
+        - **ClipRectangleSize**: (Optional, default: `-1 -1 -1`)
 
 ## Example configuration file PlusDeviceSet_Server_TelemedVideoCapture.xml
 

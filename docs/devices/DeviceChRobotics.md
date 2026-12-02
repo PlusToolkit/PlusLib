@@ -23,7 +23,7 @@
   - **Type**: `ChRobotics` (Required)
   - **AcquisitionRate**: (Optional, default: `20`)
   - **LocalTimeOffsetSec**: (Optional, default: `0`)
-  - **ToolReferenceFrame**: (Optional, default: `Tracker`)
+  - **ToolReferenceFrame**: (Optional, default: the device Id)
   - **SerialPort**: Used COM port number for serial communication (ComPort: 1 => Port name: "COM1"). (Optional, default: `5`)
   - **BaudRate**: Baud rate for serial communication. (Optional, default: `115200`)
   - **FirmwareDirectory**: Directory path containing the XML files that describes the device firmware (available registers, calibration, etc.). The path can be relative to the configuration directory. (Optional, default: `Absolute path of the executable`)

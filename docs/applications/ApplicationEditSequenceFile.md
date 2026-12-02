@@ -30,7 +30,7 @@ Create a small test data file from the first 24 frames of a tracked ultrasound m
 
 Anonymization of sequences that contain patient information burnt into the pixels is enabled by the FILL_IMAGE_RECTANGLE operation, e.g.,
 
-    EditSequenceFile --operation=FILL_IMAGE_RECTANGLE --fill-rect-origin 52 25 --fill-rect-size 260 25 --fill-gray-level=20 --source-seq-file=SegmentationTest_BKMedical_RandomStepperMotionData2_Trimmed.mha --output-seq-file=SegmentationTest_BKMedical_RandomStepperMotionData2_Trimmed_Anonymized.mha
+    EditSequenceFile --operation=FILL_IMAGE_RECTANGLE --rect-origin 52 25 --rect-size 260 25 --fill-gray-level=20 --source-seq-file=SegmentationTest_BKMedical_RandomStepperMotionData2_Trimmed.mha --output-seq-file=SegmentationTest_BKMedical_RandomStepperMotionData2_Trimmed_Anonymized.mha
 
 Input image:
 ![Non-anonymized image](../images/ApplicationEditSequenceFileNonAnonymized.png)

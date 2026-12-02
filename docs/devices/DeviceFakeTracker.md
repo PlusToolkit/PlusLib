@@ -6,7 +6,7 @@ Simulates a fake tracking system with tools that have predetermined behavior. Th
   - **Type**: `FakeTracker` (Required)
   - **AcquisitionRate**: (Optional, default: `30`)
   - **LocalTimeOffsetSec**: (Optional, default: `0`)
-  - **ToolReferenceFrame**: (Optional, default: `Tracker`)
+  - **ToolReferenceFrame**: (Optional, default: the device Id)
   - **Mode**: The possible modes have different simulation behaviour: (Optional, default: `Undefined`)
       - `Default` Spins the tools around different axis to fake movement
       - `SmoothMove`

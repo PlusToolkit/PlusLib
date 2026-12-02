@@ -25,19 +25,19 @@ If magnetic fields are nearby the sensor have non-negligible effect then compass
 - **AcquisitionRate**: (Optional, default: `125`)
 - **SerialNumber**: If specified then connection is made to the devices that has a matching SerialNumber. Useful if multiple devices are connected to the computer. If the value is -1 then connections is made to the first available device (and the serial number of the connected device is logged as INFO). (Optional, default: `-1`)
 - **LocalTimeOffsetSec**: (Optional, default: `0`)
-- **ToolReferenceFrame**: (Optional, default: `Tracker`)
+- **ToolReferenceFrame**: (Optional, default: the device Id)
 
 - **ZeroGyroscopeOnConnect**: A flag for zeroing the gyroscope when connecting to the device. If enabled then the sensor should not be moved for 2 seconds while connecting to the device if the `OrientationSensor` or `Accelerometer` tool is used. The device can also be zero'd at any time if the client application (for example fCal) supports it (Optional, default: `FALSE`)
 - **TiltSensorWestAxisIndex**: In tilt sensor mode we don't use the magnetometer, so we have to provide a direction reference. The orientation is specified by specifying an axis that will always point to the "West" direction. (Optional, default: `1`)
   Recommended values:
-    - If sensor axis 0 points down (the sensor plane is about vertical) => **TiltSensorDownAxisIndex** `="2"`.
-    - If sensor axis 1 points down (the sensor plane is about vertical) => **TiltSensorDownAxisIndex** `="0"`.
-    - If sensor axis 2 points down (the sensor plane is about horizontal) => **TiltSensorDownAxisIndex** `="1"`.
+    - If sensor axis 0 points down (the sensor plane is about vertical) => **TiltSensorWestAxisIndex** `="2"`.
+    - If sensor axis 1 points down (the sensor plane is about vertical) => **TiltSensorWestAxisIndex** `="0"`.
+    - If sensor axis 2 points down (the sensor plane is about horizontal) => **TiltSensorWestAxisIndex** `="1"`.
 - **FilteredTiltSensorWestAxisIndex**: Same as **TiltSensorWestAxisIndex** but for the filtered tool. (Optional, default: `1`)
 - **AhrsAlgorithm**: It is a combined parameter. The first part specifies the AHRS algorithm method `MADGWICK` (only one parameter) or `MAHONY` (two parameters proportional and integral). The second part determines whether the magnetometer is used ( `MARG` where heading estimated using magnetometer data,  it is less noisy but sensitive to magnetic filed disortions) or not ( `IMU` where heading estimated using gyroscope data only, it is more noisy but not sensitive to magnetic filed disortions). Supported types:
   `"MADGWICK_MARG", "MADGWICK_IMU", "MAHONY_MARG" or "MAHONY_IMU"` (Optional, default: `MADGWICK_MARG`)
 - **FilteredTiltSensorAhrsAlgorithm**: It is a combined parameter that specifies the AHRS algorithm type for Filtered Tilt. The first part specifies the AHRS algorithm method `MADGWICK` (only one parameter) or `MAHONY` (two parameters proportional and integral). It is a tilt sensor and does not uses the magnetometer so the second part has to be `IMU`. Supported types: `"MADGWICK_IMU", "MAHONY_IMU"` (Optional, default: `MADGWICK_IMU`)
-- **AhrsAlgorithmGain**: Gain values used by the AHRS algorithm (Mahony: first parameter is proportional, second is integral gain; Madgwick: only the first parAhrsAlgorithmGain but for the filtered tool. (Optional, default: `1.5 0.0`)
+- **AhrsAlgorithmGain**: Gain values used by the AHRS algorithm (Mahony: first parameter is proportional, second is integral gain; Madgwick: only the first parameter is used). (Optional, default: `1.5 0.0`)
 - **FilteredTiltSensorAhrsAlgorithmGain**: Same as **AhrsAlgorithmGain** but for the filtered tool. (Optional, default: `1.5 0.0`)
 - **CompassCorrectionParameters**: Sets correction parameters for the magnetometer sensor. This is for filtering out hard and soft iron offsets, and scaling the output to match the local field strength. These parameters can be obtained from the compass calibration program provided by Phidgets Inc (http://www.phidgets.com/docs/Compass_Primer). The following 13 parameter values are have to be provided (separated by spaces): (Optional)
     - magField: The reference field to use. Generally, use the local expected field strength, or 1.0.

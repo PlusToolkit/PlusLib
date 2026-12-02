@@ -33,7 +33,7 @@ In contrast, the (relatively newer) Clarius support uses the Clarius OEM API whi
   - **FrameWidth**: Desired frame width. If the frame size is not supported the default will be used. (Optional, default: 640)
   - **FrameHeight**: Desired frame height. If the frame size is not supported the default will be used. (Optional, default: 480)
   - **ImuEnabled**: Enable IMU data streaming (`TRUE`/`FALSE`). (Optional, default: FALSE)
-  - **ImuOutputFileName**: Filename to store IMU data when writing to disk. (Optional, default: ClariusImuData.csv)
+  - **ImuOutputFileName**: Filename to store IMU data when writing to disk. (Required if **ImuEnabled** is `TRUE`)
   - **WriteImagesToDisk**: Save received images to disk (`TRUE`/`FALSE`). (Optional, default: (`FALSE`))
   - **DataSources**: Multiple `DataSource` child elements are allowed, one for each data type (`PortName` indicates the data type). (Required)
     - **DataSource**: (Required)

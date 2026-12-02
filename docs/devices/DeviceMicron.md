@@ -24,7 +24,7 @@ The device manufacturer supports additional platforms. On request, Plus toolkit 
 - **TemplateDirectory**: `Markers` Path to the directory that contains the marker files. Relative to [DeviceSetConfigurationDirectory](../file-formats/FileApplicationConfiguration.md). (Optional, default: `DeviceSetConfigurationDirectory`)
 - **AcquisitionRate**: (Optional, default: `20`)
 - **LocalTimeOffsetSec**: (Optional, default: `0`)
-- **ToolReferenceFrame**: (Optional, default: `Tracker`)
+- **ToolReferenceFrame**: (Optional, default: the device Id)
 - **DataSources**: Exactly one `DataSource` child element is required. (Required)
     - **DataSource**: (Required)
         - **PortName**: Name of the template file that describes the marker's geometry. The file is typically created by CPPDemo. (Required)

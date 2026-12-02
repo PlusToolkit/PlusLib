@@ -29,8 +29,8 @@ Supported model: DFG/USB2pro analog frame grabbers with USB interface
         - **ImageType**. Color image acquisition is supported. (Optional, default: `BRIGHTNESS`)
         - **BufferSize**: (Optional, default: `150`)
         - **AveragedItemsForFiltering**: (Optional, default: `20`)
-        - **ClipRectangleOrigin**: (Optional, default: `0 0 0`)
-        - **ClipRectangleSize**: (Optional, default: `0 0 0`)
+        - **ClipRectangleOrigin**: (Optional, default: `-1 -1 -1`)
+        - **ClipRectangleSize**: (Optional, default: `-1 -1 -1`)
 
 ## Example configuration file PlusDeviceSet_Server_ImagingControlsVideoCapture.xml
 

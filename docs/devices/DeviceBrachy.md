@@ -14,10 +14,10 @@ Civco brachy steppers
 
 ## Device configuration settings
 
-  - **Type**: `Brachy` (Required)
+  - **Type**: `BrachyTracker` (Required)
   - **AcquisitionRate**: (Optional, default: `20`) 
   - **LocalTimeOffsetSec**: (Optional, default: `0`)
-  - **ToolReferenceFrame**: (Optional, default: `Tracker`)
+  - **ToolReferenceFrame**: (Optional, default: the device Id)
 
   - **BrachyStepperType**: It could be any of the brachy stepper types: (Required)
       - `BURDETTE_MEDICAL_SYSTEMS_DIGITAL_STEPPER`

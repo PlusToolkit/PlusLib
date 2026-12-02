@@ -24,7 +24,7 @@ for reponse that is terminated by the same newline string.
 
 ## Device configuration settings
 
-  - **Type**: `GenericSerial` (Required)
+  - **Type**: `GenericSerialDevice` (Required)
   - **AcquisitionRate**: Defines how frequently Plus should read data sent by the serial device (Optional, default: `10`)
   - **SerialPort**: Used COM port number for serial communication (ComPort: 1 => Port name: `COM1`). (Required)
   - **BaudRate**: Baud rate for serial communication. (Optional, default: `9600`)

@@ -30,7 +30,6 @@ Supported devices:
   - PolarisTracker (ver: NDICAPI-1.7)
   - SavedDataSource (ver: Plus-2.9.0)
   - UsSimulator (ver: Plus-2.9.0)
-  - VFWVideo (ver: Plus-2.9.0)
   - VirtualBufferedCapture (ver: Plus-2.9.0)
   - VirtualCapture (ver: Plus-2.9.0)
   - VirtualDeinterlacer (ver: Plus-2.9.0)

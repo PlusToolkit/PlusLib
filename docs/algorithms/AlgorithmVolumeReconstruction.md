@@ -88,10 +88,10 @@ voxel that has not been assigned any intensity value in the distribution step.
         - `LATEST` For each voxel, use only the latest inserted pixel value. Used on single or multiple sweeps from the same angle (regardless of intersection). Fast, but susceptible to noise.
         - `MAXIMUM` For each voxel, use only the pixel value with the highest intensity. Used when multiple slices from different angles are expected to intersect. Fast, but susceptible to noise.
     - **Optimization**: Set optimization method (turn off optimization only if it is not stable on your architecture).
-    (Optional, default: `FULL_OPTIMIZATION`)
+    (Optional, default: `FULL`)
         - `NONE` Means no optimization (almost never used).
         - `PARTIAL` Break transformation into x, y and z components, and don't do bounds checking for nearest-neighbor interpolation.
-        - `FULL` Fixed-point (i.e. integer) math is used instead of float math, it is only useful with NEAREST_NEIGHBOR interpolation (when used with LINEAR interpolation then it is slower than NO_OPTIMIZATION).
+        - `FULL` Fixed-point (i.e. integer) math is used instead of float math, it is only useful with NEAREST_NEIGHBOR interpolation (when used with LINEAR interpolation then it is slower than `NONE`).
     - **NumberOfThreads**: Set number of threads used for processing the data. The reconstruction result is slightly different if more than one thread is used because due to interpolation and rounding errors is influenced by the order the pixels are processed. Choose 0 (this is the default) for maximum speed, in this case the default number of used threads equals the number of processors. Choose 1 for reproducible results.
     (Optional, default: `0`)
     - **FillHoles**: If enabled then the hole filling will be applied on output reconstructed volume. `ON` or `OFF`.

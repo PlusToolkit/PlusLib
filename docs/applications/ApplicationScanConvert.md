@@ -14,7 +14,7 @@ This is the corresponding output image after scan conversion:
 
 ## Examples
 
-    ApplicationScanConvert
+    ScanConvert
     --config-file=SpineUltrasound-Lumbar-C5_config.xml
     --input-seq-file=SpineUltrasound-Lumbar-C5_ScanLines.mha
     --output-seq-file=SpineUltrasound-Lumbar-C5_ScanConverted.mha 

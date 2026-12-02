@@ -22,7 +22,7 @@ translation portion of the transformation matrix (RAS coordinates).
 - **DeviceName**: Device Name. Name of device to connect to (Required)
 - **AcquisitionRate**: (Optional, default: `20`)
 - **LocalTimeOffsetSec**: (Optional, default: `0`)
-- **ToolReferenceFrame**: (Optional, default: `Base`)
+- **ToolReferenceFrame**: (Optional, default: the device Id)
 - **DataSources**: Three `DataSource` child elements are required. (Required)
     - **DataSource**: (Required)
         - **PortName**: (Required)

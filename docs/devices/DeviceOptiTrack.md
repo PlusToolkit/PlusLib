@@ -44,8 +44,10 @@ Known limitation: Some web cameras and OptiTrack Duo cannot be used on the same 
 
 ## Device configuration settings
 - **Type**: `OptiTrack` (Required)
-- **ToolReferenceFrame**: (Optional, default: `Tracker`)
-- **ProjectFile**: The Motive project file (.TTP) to load (Required)
+- **ToolReferenceFrame**: (Optional, default: the device Id)
+- **Profile**: The Motive profile file to load (Required for Motive 2 and later)
+- **Calibration**: The Motive calibration file to load (Required for Motive 2 and later)
+- **ProjectFile**: The Motive project file (.TTP) to load (Required for Motive 1.x)
 - **AttachToRunningMotive**: Set to `TRUE` to make Plus connect to an already running instance of Motive application (on the same computer where Plus is running). If set to `FALSE`, PLUS will internally start Motive application with its graphical user interface hidden. (Required)
 - **MotiveDataDescriptionsUpdateTimeSec**: Only used if Motive GUI is shown. Defines time how frequently list of tools is queried from Motive. Each update consumes a small amount of memory, therefore it is recommended to use >=0 value only during development. If set to a negative value, tool descriptions are only updated when connecting to the device. (Optional, default: `1.0`)
 - **DataSources**: One `DataSource` child element is required for each rigid body to be tracked. (Required)

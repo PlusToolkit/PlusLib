@@ -20,7 +20,7 @@ If the software is obtained from Philips then Plus have to be built with PLUS_US
 - **AcquisitionRate**: (Optional, default: `30`)
 - **LocalTimeOffsetSec**: (Optional, default: `0`)
 - **IPAddress**: Network address of the ultrasound system (Required)
-- **Port**: Network port of the ultrasound system (Optional, default: `4013`)
+- **Port**: Network port of the ultrasound system (Required)
 - **ForceZQuantize**: Parameter sent to the Philips stream manager (Optional, default: `FALSE`)
 - **ResolutionFactor**: Parameter sent to the Philips stream manager (Optional, default: `2.5`)
 - **IntegerZ**: Parameter sent to the Philips stream manager (Optional, default: `TRUE`)
@@ -34,8 +34,8 @@ If the software is obtained from Philips then Plus have to be built with PLUS_US
         - **PortUsImageOrientation**: Only (`AMF`) is supported. (Required)
         - **BufferSize**: (Optional, default: `150`)
         - **AveragedItemsForFiltering**: (Optional, default: `20`)
-        - **ClipRectangleOrigin**: (Optional, default: `0 0 0`)
-        - **ClipRectangleSize**: (Optional, default: `0 0 0`)
+        - **ClipRectangleOrigin**: (Optional, default: `-1 -1 -1`)
+        - **ClipRectangleSize**: (Optional, default: `-1 -1 -1`)
 
 ## Example configuration file PlusDeviceSet_Server_Philips_ie33.xml
 

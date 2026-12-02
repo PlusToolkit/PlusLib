@@ -19,7 +19,7 @@ The device manufacturer supports additional platforms. On request, Plus toolkit 
 ## Device configuration settings
 
 - **Type**: `OptimetConoProbe` (Required)
-- **ToolReferenceFrame**: (Optional, default: `Tracker`)
+- **ToolReferenceFrame**: (Optional, default: the device Id)
 - **LocalTimeOffsetSec**: (Optional, default: `0`)
 - **AcquisitionRate**: (Optional, default: `100`)
 - **LensOriginAlignment**: Defines the position of the lens origin w.r.t. a tracking tool. Defined as the unit vector (dx, dy, dz) pointing in the direction of the laser beam and the translation from the tracking tool origin to the lens origin (lx, ly, lz): [dx, dy, dz, lx, ly, lz]. (Optional, default: `1.0 1.0 1.0 0.0 0.0 0.0`)

@@ -31,7 +31,7 @@ Notes:
   where the fixed signal is known. As the acquisition rate of imaging data is typically lower than the acquisition rate
   of tracking data, it is preferable to use video as fixed signal and tracker as moving signal.
 - The fixed and moving signal is cropped to the common time range. The moving signal is further cropped to the common range
-  with `SetMaximumMovingLagSec` margin.
+  with `MaximumMovingLagSec` margin.
 - The visual inspection of the aligned signals provides useful diagnostic information
   about the root cause of temporal misalignments, such as large occasional delays or varying acquisition rate.
 
@@ -60,7 +60,7 @@ using simple linear regression. The filtered timestamp is the time corresponding
     - **SaveIntermediateImages**: Controls if diagnostic information of line detection in images is written to files. (Optional, default: `FALSE`).
         - `FALSE` No debug information will be written.
         - `TRUE` Image files are written to the output directory that show the lines along image intensity is sampled and the detected line.
-    - **SetMaximumMovingLagSec**: Maximum time lag that will be considered by the algorithm, in seconds. (Optional, default: `0.5`)
+    - **MaximumMovingLagSec**: Maximum time lag that will be considered by the algorithm, in seconds. (Optional, default: `0.5`)
 
 ### Example configuration file
 

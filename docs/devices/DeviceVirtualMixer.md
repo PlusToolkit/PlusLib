@@ -11,7 +11,7 @@ The mixer device is typically used for assigning position data to each image fra
 - **Type**: `VirtualMixer` (Required)
 - **AcquisitionRate**: (Optional, default: `50`)
 - **LocalTimeOffsetSec**: (Optional, default: `0`)
-- **ToolReferenceFrame**: (Optional, default: `Tracker`)
+- **ToolReferenceFrame**: (Optional, default: the device Id)
 
 ## Example configuration file PlusDeviceSet_fCal_Ultrasonix_L14-5_Ascension3DG_2.0.xml
 

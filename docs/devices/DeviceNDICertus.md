@@ -84,7 +84,7 @@ If no Certus device is attached to the system then the application crashes (due 
 - **Type**: `CertusTracker` (Required)
 - **AcquisitionRate**: (Optional, default: `50`)
 - **LocalTimeOffsetSec**: (Optional, default: `0`)
-- **ToolReferenceFrame**: (Optional, default: `Tracker`)
+- **ToolReferenceFrame**: (Optional, default: the device Id)
 - **DataSources**: One `DataSource` child element for each marker. (Required)
     - **DataSource**: (Required)
         - **PortName**: (Required)

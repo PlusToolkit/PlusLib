@@ -22,9 +22,9 @@ Any NDI tracking device is supported that uses the common API, such as [Polaris 
   - **Type**: `NDITracker` (Required)
   - **AcquisitionRate**: (Optional, default: `50`)
   - **LocalTimeOffsetSec**: (Optional, default: `0`)
-  - **ToolReferenceFrame**: (Optional, default: `Tracker`)
+  - **ToolReferenceFrame**: (Optional, default: the device Id)
   - **SerialPort**: Parameter must correlate to the com port number used by the NDI SCU Port. This port number was determined during driver installation, to check its value go to control panel->Device Manager->Ports(COM&LPT) and you should see an icon labelled NDI Polaris Spectra SCU Port(COMx), with x representing the COM port number you need to specify in the config file. If SerialPort = -1 or not specified, then probe the first 20 serial ports. (Optional, default: `-1`)
-  - **BaudRate**: specifies the speed of the COM port, the recommended value is 115200. Valid values: `9600`, `14400`, `19200`, `38400`, `5760`, `115200`, `921600`, `1228739`. Values of `14400` and `19200` have been known to cause issues and are not recommended (Optional, default: `9600`)
+  - **BaudRate**: specifies the speed of the COM port, the recommended value is 115200. Valid values: `9600`, `14400`, `19200`, `38400`, `57600`, `115200`, `230400`, `921600`, `1228739`. Values of `14400` and `19200` have been known to cause issues and are not recommended. If not specified then the rate is selected automatically. (Optional)
   - **NetworkHostname**: this is the hostname of a network enabled NDI device (NDI Vega). If this attribute is specified, all serial port fucntionality is disabled (Optional, default: `""`)
   - **NetworkPort**:  the port number for API connections (not the camera port!) (Optional, default: `8765`)
   - **CheckDSR**: whether or not to check the DSR when using a serial connection. (Optional, default: `TRUE`)
@@ -136,7 +136,7 @@ For NDI Vega: Tool (8700339), Stylus (8700340), Reference (8700449)" />
 </PlusConfiguration>
 ```
 
-## Example configuration file Polaris PlusDeviceSet_Server_NDIAurora_NDIPolaris.xml
+## Example configuration file Polaris PlusDeviceSet_Server_NDIPolaris.xml
 
 ```xml
 <PlusConfiguration version="2.1">

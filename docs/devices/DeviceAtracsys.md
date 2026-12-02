@@ -88,7 +88,7 @@ commit <tracker_SN> 1 <size>   i.e.   commit * 1 2408603
   - **ActiveMarkerPairingTimeSec**: Time tracker waits for active markers to pair before beginning tracking. (Optional, default: `0`)
   - **SymmetriseCoordinates**: Change the referential of the tracker from the left camera (`0`) to the center of the device (`1`). (Optional, default: `0`)
   - **EnableLasers**: Turn lasers on (`1`) or off (`0`). (Optional, default: `0`)
-  - **ToolReferenceFrame**: (Optional, default: `Tracker`)
+  - **ToolReferenceFrame**: (Optional, default: the device Id)
   - **DataSources**: (Required)
     - **DataSource**: (Required)
       - **TrackingType**: The type of marker this is. (Required)

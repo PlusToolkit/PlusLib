@@ -14,7 +14,7 @@
 - **Type**: `LeapMotion` (Required)
 - **AcquisitionRate**: (Optional, default: `20`)
 - **LocalTimeOffsetSec**: (Optional, default: `0`)
-- **ToolReferenceFrame**: (Optional, default: `Tracker`)
+- **ToolReferenceFrame**: (Optional, default: the device Id)
 - **LeapHMDPolicy**: If the leap is attached to an HMD, set this attribute to `TRUE` (Optional, default: `FALSE`)
 - **RefusePauseResumePolicy**: The leap motion gets very hot, so by default Plus requests permission to pause and resume the Leap service (this affects ALL leap motion apps) to minimize the temperature. Set to TRUE to refuse these permissions. (Optional, default: `FALSE`)
 

@@ -10,10 +10,10 @@ See description of volume reconstruction parameters on the [Volume reconstructio
 
 Files:
 - Device set config file: https://github.com/PlusToolkit/PlusLibData/blob/master/ConfigFiles/Testing/PlusDeviceSet_SpinePhantomFreehandReconstructionOnly.xml
-- Input frames: https://github.com/PlusToolkit/PlusLibData/blob/master/TestImages/SpinePhantomFreehand.mha
+- Input frames: https://github.com/PlusToolkit/PlusLibData/blob/master/TestImages/SpinePhantomFreehand.igs.mha
 - Sample reconstructed volume: https://github.com/PlusToolkit/PlusLibData/blob/master/TestImages/SpinePhantomFreehandReconstructed.mha
 
-See more examples on the [dashboard](http://perkdata.cs.queensu.ca/CDash/index.php?project=PlusLib) (all the test cases starting with "vtkPlusVolumeReconstructor" perform volume reconstruction or verify volume reconstruction results).
+See more examples on the [dashboard](https://open.cdash.org/index.php?project=PlusLib) (all the test cases starting with "vtkPlusVolumeReconstructor" perform volume reconstruction or verify volume reconstruction results).
 
 ## Command-line parameters reference
 

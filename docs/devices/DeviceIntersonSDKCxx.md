@@ -13,12 +13,12 @@
 
 ## Device configuration settings
 
-  - **Type**: `IntersonVideoSDKCxx` (Required)
+  - **Type**: `IntersonSDKCxxVideo` (Required)
   - **AcquisitionRate**: (Optional, default: `30`)
   - **LocalTimeOffsetSec**: (Optional, default: `0`)
   - **DynRangeDb**: Dynamic Range [dB] of B-mode ultrasound. (Optional, default: `-1`)
   - **FrequencyMhz**: Ultrasound transmitter frequency [MHz]. (Optional, default: `-1`)
-  - **PulseVoltage**: Set the excitation pulse voltage in volts. [MHz]. (Optional, default: `30`)
+  - **PulseVoltage**: Set the excitation pulse voltage in volts. (Optional, default: `30`)
   - **RfDecimation**: Set whether the RF decimator is used. If value is "1" then the sampling rate is halved, but the imaged depth is doubled. (Optional, default: `0`)
   - **DataSources**: Exactly one `DataSource` child element is required. (Required)
     - **DataSource**: (Required)
@@ -26,8 +26,8 @@
         - **ImageType**: Supported imaging modes: B-mode (Optional, default: `BRIGHTNESS`)
         - **BufferSize**: (Optional, default: `150`)
         - **AveragedItemsForFiltering**: (Optional, default: `20`)
-        - **ClipRectangleOrigin**: (Optional, default: `0 0 0`)
-        - **ClipRectangleSize**: (Optional, default: `0 0 0`)
+        - **ClipRectangleOrigin**: (Optional, default: `-1 -1 -1`)
+        - **ClipRectangleSize**: (Optional, default: `-1 -1 -1`)
   - **OutputChannels**:
     - **OutputChannel**:
       - [**RfProcessing**](../algorithms/AlgorithmRfProcessing.md): Required if scan-converted B-mode image output is needed.

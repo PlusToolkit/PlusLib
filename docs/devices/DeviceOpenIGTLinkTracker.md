@@ -20,7 +20,6 @@
 - **ServerPort**: Port of the OpenIGTLink server that sends the data to this device. (Required)
 - **MessageType**: The device will request this message type from the remote server ( `TRANSFORM`, `POSITION`, or `TDATA`).
   If the MessageType is not specified then the default message type will be used (specified in the remote server) (Optional, default: `TRANSFORM`)
-- **TrackerInternalCoordinateSystemName**: Used for TDATA messages to specify what coordinate systems should be the common "To" coordinate system. (Optional, default: `Reference`)
 - **UseLastTransformsOnReceiveTimeout**: Use the latest known value for a transform if new value for a transform is not received. (Optional, default: `FALSE`)
     - `TRUE` If there is no new value received for a transform then the last known value is used. It is useful for software that only sends a transform when it is changed, such when sending transforms from 3D Slicer.
     - `FALSE` If there is no new value received for a transform then it is treated as an error.
@@ -35,7 +34,7 @@
 - **AcquisitionRate**: The device checks for new available messages on the remote server at this rate. In case of TRANSFORM or POSITIOn messages, the acquisition rate should be equal or higher than the rate the server sends the data, otherwise the data is queued in the socket and arrives with a long delay. (Optional, default: `30`)
 - **LocalTimeOffsetSec**: (Optional, default: `0`)
 
-## Example configuration file PlusDeviceSet_Server_NDICertus.xml PlusDeviceSet_OpenIGTLinkTracker_TDATA.xml
+## Example configuration file PlusDeviceSet_OpenIGTLinkTracker_TDATA.xml
 
 ```xml
 <PlusConfiguration version="2.1">

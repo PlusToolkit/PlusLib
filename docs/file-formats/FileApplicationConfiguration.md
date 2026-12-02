@@ -12,8 +12,9 @@ The application configuration file is an XML file with the following root elemen
     - **LogLevel**: Logging level. See more information on the [**log files**](./FileLog.md) page.
         - `1` (`ERROR`) Only errors are logged
         - `2` (`WARNING`) Only errors and warnings are logged
-        - `3` (`DEBUG`) Errors, warnings, and debugging information are logged. Useful for developers and troubleshooting.
-        - `4` (`TRACE`) Errors, warnings, and detailed debugging information are logged. Large amount of data may be generated, even if the application is idle. Useful for developers and troubleshooting.
+        - `3` (`INFO`) Errors, warnings, and information for the user are logged.
+        - `4` (`DEBUG`) Errors, warnings, and debugging information are logged. Useful for developers and troubleshooting.
+        - `5` (`TRACE`) Errors, warnings, and detailed debugging information are logged. Large amount of data may be generated, even if the application is idle. Useful for developers and troubleshooting.
     - **DeviceSetConfigurationDirectory**: Device set configuration files will be searched relative to this directory (if an absolute path is defined then this directory is ignored).
     - **ImageDirectory**: Sequence metafiles (.mha, .mhd files) will be searched relative to this directory.
     - **ModelDirectory**: Model files (.stl files) will be searched relative to this directory.

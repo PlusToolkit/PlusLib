@@ -30,8 +30,8 @@ If your framegrabber uses a "crossbar" for switching between multiple inputs (e.
        - **ImageType**: Color image acquisition is supported by setting the imaging device's common attribute `ImageType="RGB_COLOR"`. (Optional, default: `BRIGHTNESS`)
        - **BufferSize**: (Optional, default: `150`)
        - **AveragedItemsForFiltering**: (Optional, default: `20`)
-       - **ClipRectangleOrigin**: (Optional, default: `0 0 0`)
-       - **ClipRectangleSize**: (Optional, default: `0 0 0`)
+       - **ClipRectangleOrigin**: (Optional, default: `-1 -1 -1`)
+       - **ClipRectangleSize**: (Optional, default: `-1 -1 -1`)
 
 ## Example configuration file PlusDeviceSet_Server_MmfColorVideoCapture.xml
 

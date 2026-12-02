@@ -22,7 +22,7 @@
 
   - **AcquisitionRate**: (Optional, default: `125`)
   - **LocalTimeOffsetSec**: (Optional, default: `0`)
-  - **ToolReferenceFrame**: (Optional, default: `Tracker`)
+  - **ToolReferenceFrame**: (Optional, default: the device Id)
 
   - **Mode**: Operation mode of the device. (Optional, default: `JOYSTICK`)
 

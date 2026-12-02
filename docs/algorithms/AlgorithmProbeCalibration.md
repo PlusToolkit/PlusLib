@@ -12,7 +12,7 @@ This algorithm determines the transformation between the ultrasound image and a 
     - **OptimizationMethod**: Additional optimization step to force the computed ImageToProbe matrix to be orthogonal. Usually 2D method provides slightly better results. See this paper for details: <http://perk.cs.queensu.ca/contents/improving-n-wire-phantom-based-freehand-ultrasound-calibration> (Optional, default: `NONE`)
         - `2D` Distance of actual and expected fiducial line intersection point is minimized in the image plane.
         - `3D` Distance of actual fiducial point is and the fiducial line is minimized in 3D.
-    - **IsotropicPixelSpacing**: Specifies if during optimization an isotropic horizontal and vertical spacing in the image is enforced. Only used if `OptimizationMethod` is not `NONE` (Optional, default: `FALSE`)
+    - **IsotropicPixelSpacing**: Specifies if during optimization an isotropic horizontal and vertical spacing in the image is enforced. Only used if `OptimizationMethod` is not `NONE` (Optional, default: `TRUE`)
 
   - **Segmentation**: Segmentation and pattern recognition parameters. Can be checked and modified using SegmentationParameterDialogTest or fCal (FreehandClibration toolbox) applications
     - **ApproximateSpacingMmPerPixel**

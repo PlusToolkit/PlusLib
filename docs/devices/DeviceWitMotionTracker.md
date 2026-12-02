@@ -27,7 +27,7 @@ meant for setting up the BlueTooth version on Windows 10
 - **Type**: `WitMotionTracker` (Required)
 - **AcquisitionRate**: (Optional, default: `20`)
 - **LocalTimeOffsetSec**: (Optional, default: `0`)
-- **ToolReferenceFrame**: (Optional, default: `Tracker`)
+- **ToolReferenceFrame**: (Optional, default: the device Id)
 - **SerialPort**: Used COM port number for serial communication (ComPort: 1 => Port name: "COM1"). (Optional, default: `5`)
 - **BaudRate**: Baud rate for serial communication. (Optional, default: `115200`)
 - **DataSources**: Exactly one `DataSource` child element is required. (Required)
