@@ -22,7 +22,6 @@ version = '2.9'
 
 extensions = [
     'sphinx.ext.autodoc',
-    'sphinx.ext.autosummary',
     'sphinx.ext.viewcode',
     'sphinx.ext.napoleon',
     'sphinx.ext.intersphinx',
@@ -48,6 +47,9 @@ source_suffix = {
     '.md': 'markdown',
 }
 
+# Do not convert "--" to a dash in text
+smartquotes = False
+
 # The master toctree document.
 master_doc = 'index'
 
@@ -60,7 +62,6 @@ html_static_path = ['_static']
 # Theme options for Read the Docs theme
 html_theme_options = {
     'logo_only': False,
-    'display_version': True,
     'prev_next_buttons_location': 'bottom',
     'style_external_links': False,
     'collapse_navigation': False,
@@ -121,8 +122,6 @@ myst_enable_extensions = [
     "html_admonition",  # HTML admonitions
     "html_image",       # HTML images
     "linkify",          # Auto-detect links
-    "replacements",     # Text replacements
-    "smartquotes",      # Smart quotes
     "strikethrough",    # ~~strikethrough~~
     "substitution",     # Substitutions
     "tasklist",         # Task lists
