@@ -37,13 +37,6 @@ Shows build and test status for Plus applications.
 
 ## Dashboard Information
 
-### Build Results
-
-**Build Status Colors:**
-- 🟢 **Green**: Build succeeded, all tests passed
-- 🟡 **Yellow**: Build succeeded, some tests failed
-- 🔴 **Red**: Build failed
-
 ### Viewing Build Details
 
 Click on a build to see:
@@ -70,11 +63,6 @@ Coverage Summary:
   Lines Tested:   <tested> of <total> (<percent>)
   Functions:      <tested> of <total> (<percent>)
 ```
-
-**Color coding:**
-- 🟢 Green: >80% coverage (good)
-- 🟡 Yellow: 60-80% coverage (acceptable)
-- 🔴 Red: <60% coverage (needs improvement)
 
 ### Memory Checking
 
