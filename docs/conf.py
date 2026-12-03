@@ -112,6 +112,13 @@ html_show_copyright = True
 # Output file base name for HTML help builder.
 htmlhelp_basename = 'PlusLibdoc'
 
+# -- Options for LaTeX output ------------------------------------------------
+
+# Allow lists to be nested deeper than the 4 levels LaTeX allows by default
+latex_elements = {
+    'maxlistdepth': '10',
+}
+
 # -- Options for MyST parser -------------------------------------------------
 # https://myst-parser.readthedocs.io/en/latest/configuration.html
 
